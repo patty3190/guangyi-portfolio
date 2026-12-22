@@ -630,6 +630,16 @@ body{background:var(--paper)}
 .scv .cfc .k{color:#fff}
 .rich .t3.ph{color:#fff!important}.rich .t3.ph small{order:0;font:600 8px var(--lat)!important;letter-spacing:.2em!important;padding:0!important;text-shadow:none;opacity:.85}
 .rich .t3.ph{display:flex!important;place-content:normal;text-align:left}
+
+/* seamless photo covers (all industries like hair) */
+.cover{background:linear-gradient(180deg,#fffaf6,#fbf8ef)}
+.cover::before{display:none}
+.cover .art .pf{-webkit-mask-image:linear-gradient(90deg,transparent,#000 34%);mask-image:linear-gradient(90deg,transparent,#000 34%)}
+.cover.c2 .art .pf{-webkit-mask-image:linear-gradient(270deg,transparent,#000 34%);mask-image:linear-gradient(270deg,transparent,#000 34%)}
+.cover .art .p-lash{object-position:58% 50%}
+.cover .art .p-nail{object-position:62% 62%}
+.cover .art .p-body{object-position:70% 80%}
+@media(max-width:560px){.cover .art .pf,.cover.c2 .art .pf{-webkit-mask-image:linear-gradient(0deg,transparent,#000 30%);mask-image:linear-gradient(0deg,transparent,#000 30%)}}
 </style>
 </head>
 <body>
@@ -885,10 +895,10 @@ function artSVG(kind,P){
   s+=`<ellipse cx="150" cy="350" rx="110" ry="18" fill="#5a4a3a" opacity=".3" filter="url(#sh)"/><ellipse cx="150" cy="326" rx="88" ry="28" fill="url(#st)"/><ellipse cx="146" cy="286" rx="66" ry="22" fill="url(#st)"/><ellipse cx="150" cy="252" rx="46" ry="17" fill="url(#st)"/><ellipse cx="148" cy="225" rx="28" ry="11" fill="url(#st)"/><path d="M96 318C130 310 170 310 210 318M104 280C130 274 160 274 186 280" stroke="#fff" stroke-opacity=".35" fill="none"/>`}
  return `<svg viewBox="0 0 320 380" preserveAspectRatio="xMidYMid meet">${D}${s}</svg>`.replace(/id="(\w+)"/g,'id="'+P+'$1"').replace(/url\(#(\w+)\)/g,'url(#'+P+'$1)');
 }
-const PHOTO={hair:'img/cover-comb.jpg',lash:'img/cover-mirror.jpg',nail:'img/cover-nail.jpg',body:'img/cover-body.jpg'};
+const PHOTO={hair:'img/cover-comb.jpg',lash:'img/cover-lash.jpg',nail:'img/cover-nail.jpg',body:'img/cover-body.jpg'};
 const PHOK={hair:1,lash:1,nail:1,body:1};
 const pimg=(k,cls)=>`<img class="${cls}" src="${PHOTO[k]}" alt="" loading="lazy" decoding="async">`;
-function renderArt(){const k=B.ind;$('hart').innerHTML=PHOK[k]?pimg(k,'pf p-'+k):artSVG({nail:'nail',body:'body'}[k]||'hair','h');$('eart').innerHTML=pimg(k==='lash'?'hair':'lash','pf p-'+(k==='lash'?'hair':'lash'));const L={hair:'Hair',lash:'Lash',nail:'Nail',body:'Body'}[k];$('hlat').textContent='Tianquan '+L;const rs=document.documentElement.style;rs.setProperty('--phimg',`url(${PHOTO[k]})`);rs.setProperty('--indlat',`" ${L}"`);rs.setProperty('--phpos',{hair:'40% 55%',lash:'center 32%',nail:'50% 45%',body:'40% 70%'}[k])}
+function renderArt(){const k=B.ind;$('hart').innerHTML=PHOK[k]?pimg(k,'pf p-'+k):artSVG({nail:'nail',body:'body'}[k]||'hair','h');{const e=k==='hair'?'lash':'hair';$('eart').innerHTML=pimg(e,'pf p-'+e)}const L={hair:'Hair',lash:'Lash',nail:'Nail',body:'Body'}[k];$('hlat').textContent='Tianquan '+L;const rs=document.documentElement.style;rs.setProperty('--phimg',`url(${PHOTO[k]})`);rs.setProperty('--indlat',`" ${L}"`);rs.setProperty('--phpos',{hair:'40% 55%',lash:'center 32%',nail:'50% 45%',body:'40% 70%'}[k])}
 
 /* ---------- booking phone ---------- */
 const B={ind:'hair',cm:null,date:null,des:null,time:null,cat:0,svc:null,size:null,name:'',phone:'',err:'',sent:null};
