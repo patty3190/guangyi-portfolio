@@ -66,8 +66,8 @@ a{color:inherit}
 .facts b{display:block;font:600 clamp(34px,3.8vw,46px)/1 var(--lat);color:var(--ink)}
 .facts b em{font:600 15px var(--serif);font-style:normal;margin-left:4px;color:var(--br)}
 .facts span{font-size:14px;color:var(--soft)}
-.hv{position:relative;min-height:640px}
-@media(max-width:560px){.hv{min-height:660px}}
+.hv{position:relative;display:flex;justify-content:center;padding:18px 0 10px}
+
 /* photo-like header */
 .ph{position:relative;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 80% 10%,rgba(255,255,255,.75),transparent 60%),linear-gradient(160deg,var(--tan),var(--br3));isolation:isolate}
 .ph::before{content:"";position:absolute;inset:-20%;z-index:-1;background:repeating-linear-gradient(118deg,rgba(60,45,30,.0) 0 26px,rgba(60,45,30,.10) 26px 34px,rgba(60,45,30,0) 34px 58px,rgba(60,45,30,.07) 58px 64px);filter:blur(5px);transform:rotate(-6deg)}
@@ -416,6 +416,34 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.toast,.tg::after{transition:none}}
 
 .facts b,.kp b,.big .r2,.num,.steps3 b,.rv .dt b,.mcard .st3 b,.sc .cap i,.fgp h3 i,.eb b,.script{font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
+
+/* hero customer profile */
+.prof{width:min(390px,100%);background:var(--card);border:1px solid var(--line);border-radius:30px;padding:16px 16px 18px;box-shadow:0 40px 80px -40px rgba(50,40,28,.45);display:grid;gap:10px}
+.prof .ptop{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 4px;font:700 16px var(--serif)}
+.prof .ptop span{font:500 12px var(--sans);color:var(--soft);letter-spacing:.08em}
+.prof .mcard{position:static;width:auto}
+.icard{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.icard .lb{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--soft);margin-bottom:6px}
+.nx2{display:grid;grid-template-columns:56px 1fr;gap:14px;align-items:center}
+.nx2 .dd{text-align:center;border-right:1px solid var(--line);padding-right:12px;line-height:1.05}
+.nx2 .dd small{display:block;font-size:11px;color:var(--soft)}
+.nx2 .dd b{font:600 34px/1 var(--lat);color:var(--dk);font-variant-numeric:lining-nums}
+.nx2 .tt2{font:700 16px var(--serif)}
+.nx2 .ss{font-size:13px;color:var(--soft)}
+.okp{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:600;color:#3f6b4a;background:#e3efe2;border-radius:99px;padding:1px 8px}
+.memo{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:center;background:color-mix(in srgb,var(--br) 14%,#fff);border:1px solid color-mix(in srgb,var(--br) 30%,#fff);border-radius:20px;padding:12px 14px}
+.memo i{width:30px;height:30px;border-radius:50%;background:var(--br);color:#fff;display:grid;place-items:center;font:700 15px var(--serif);font-style:normal}
+.memo small{display:block;font-size:12px;color:var(--soft)}
+.memo b{font:700 16px var(--serif);color:var(--ink)}
+.memo em{font-style:normal;font-size:11px;color:var(--soft);display:block}
+.hab{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+.hab div{font-size:12px;color:var(--soft);line-height:1.4}
+.hab b{display:block;font:600 15px var(--serif);color:var(--ink)}
+.chip2{position:absolute;right:-6px;top:0;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:9px 14px 9px 10px;box-shadow:0 18px 36px -18px rgba(50,40,28,.45);font-size:12px;color:var(--soft);line-height:1.35}
+.chip2 i{width:30px;height:30px;border-radius:10px;background:var(--ac);color:#fff;display:grid;place-items:center;font-style:normal;font-weight:700}
+.chip2 b{display:block;font:700 14px var(--serif);color:var(--ink)}
+@media(max-width:1100px){.chip2{right:0;top:-6px}}
+@media(max-width:560px){.chip2{position:static;margin:0 auto 10px;width:max-content}.hv{flex-direction:column-reverse;align-items:center}}
 </style>
 </head>
 <body>
@@ -439,8 +467,8 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
     </div>
   </div>
   <div class="hv" aria-hidden="true">
-    <div class="cf" id="hcf"></div>
-    <div class="mcard" id="hmc"></div>
+    <div class="prof" id="hmc"></div>
+    <div class="chip2" id="hcf"></div>
   </div>
 </div></section>
 
@@ -609,8 +637,13 @@ function renderHero(){
   const N=I().name,st=I().staff,it=I().cats.flatMap(c=>c.items);
   $('hname').textContent=N;
   const s1=it.find(x=>x.s)||it[0],z1=s1.s?Object.keys(s1.s).slice(-1)[0]:'';
-  $('hcf').innerHTML=`${PH()}<span class="script">Tianquan</span><small>${esc(N)}</small></div><div class="bd2"><div class="ok3"><i>✓</i>已預約成功</div><div class="lab2" style="margin-top:10px">預約時間</div><div class="when">12/22（二）14:30</div><div class="kv"><span>預約人</span><b>賴小姐</b><span>項目</span><b>${esc(s1.n)} ${esc(z1)}</b><span>${I().role}</span><b>${esc(st[1])}</b><span>金額</span><b>${money(priceOf(s1,z1))}</b></div><div class="nt">店家按下確認後，LINE 自動傳這張卡給客人</div></div>`;
-  $('hmc').innerHTML=`<div class="r0"><span>${esc(N)}</span><b>VIP</b></div><div class="who2"><i>賴</i><div><b>賴小姐</b><small>回訪第 6 次・常找 ${esc(st[1])}</small></div></div><div class="st3"><div><b>6</b><span>來店次數</span></div><div><b>$15,200</b><span>累計消費</span></div><div><b>2025.06</b><span>開始來</span></div></div><div class="ft3"><span>常做 ${esc(s1.n)}</span><span>下次 12/22 14:30</span></div>`;
+  const s2=it.filter(x=>x!==s1)[1]||it[0];
+  $('hcf').innerHTML=`<i>✓</i><div><b>已預約成功</b>LINE 確認卡已送出</div>`;
+  $('hmc').innerHTML=`<div class="ptop">‹ 客人</div>
+  <div class="mcard"><div class="r0"><span>${esc(N)}</span><b>VIP</b></div><div class="who2"><i>賴</i><div><b>賴小姐</b><small>回訪第 6 次・常找 ${esc(st[1])}</small></div></div><div class="st3"><div><b>6</b><span>來店次數</span></div><div><b>$15,200</b><span>累計消費</span></div><div><b>2025.06</b><span>開始來</span></div></div><div class="ft3"><span>常做 ${esc(s1.n)}</span><span>下次 12/22 14:30</span></div></div>
+  <div class="icard"><div class="lb"><span>下次預約</span><span class="okp">✓ 已確認</span></div><div class="nx2"><div class="dd"><small>12 月</small><b>22</b></div><div><div class="tt2">週二 14:30</div><div class="ss">${esc(s1.n)} ${esc(z1)}・${I().role} ${esc(st[1])}</div></div></div></div>
+  <div class="memo"><i>!</i><div><small>備註</small><b>喜歡熱敷</b><em>每次預約明細都會顯示給${I().role}</em></div></div>
+  <div class="icard"><div class="lb"><span>她的習慣</span><span>系統自動整理</span></div><div class="hab"><div>常做<b>${esc(s1.n)}</b></div><div>常找<b>${esc(st[1])}</b></div><div>回訪週期<b>約 6 週</b></div><div>平均消費<b>$2,530</b></div></div></div>`;
   renderLine();
 }
 const RIC={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',bk:'<path d="M5 3h14v18l-7-4-7 4z"/>',pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'};
@@ -865,7 +898,7 @@ function renderScreens(){const N=esc(I().name),RL=I().role,ST=I().staff.map(esc)
  ['圓角按鈕選時間','不顯示額滿與班表',`${hd(N+'・線上預約','✕')}<div class="sbd"><div class="k" style="font-size:12px">12/22（二）選擇時間</div><div class="lab">上午</div><div class="tgx"><i>10:00</i><i>10:30</i><i>11:00</i><i>11:30</i></div><div class="lab">下午</div><div class="tgx"><i>12:00</i><i>12:30</i><i>13:00</i><i>13:30</i><i>14:00</i><i class="on">14:30</i><i>15:00</i><i>15:30</i></div><div class="lab">晚上</div><div class="tgx"><i>17:00</i><i>17:30</i><i>18:00</i><i>18:30</i></div><div class="card row2" style="background:var(--tan);border:0"><span>你選的時間</span><span class="k">12/22（二）14:30</span></div></div>`],
  ['自動傳確認卡','店家確認後送出',`${hd(N,'≡')}<div class="sbd chat"><div class="bub">已預約\n12月22日（二）14:30\n賴小姐・${SV}\n請待${RL}確認回覆</div><div class="cfc"><div class="ph"><span class="script">Tianquan</span><span class="k">✓ 已預約成功</span></div><div style="padding:8px 10px"><div class="lab">預約時間</div><div class="k" style="font-size:13px;color:var(--dk)">12/22（二）14:30</div>${RL} ${ST[1]}・${SV} ${PR}</div></div></div>`],
  ['店長通知','新預約立刻知道',`${hd('預約通知','≡')}<div class="sbd chat"><div class="card" style="padding:0;overflow:hidden"><div class="k" style="background:var(--dk);color:#fff;padding:6px 9px">新預約待確認</div><div style="padding:7px 9px">12/22（二）14:30<br>賴小姐・${ST[1]}<br>${SV} ${PR}</div><div class="row2" style="border-top:1px solid var(--line);padding:6px 9px"><b style="color:var(--dk)">確認</b><span class="tiny">婉拒</span></div></div></div>`],
- ['會員卡','熟客一眼看懂',`${hd('‹ 客人','')}<div class="sbd"><div class="mcd"><div class="row2" style="letter-spacing:.2em;opacity:.8"><span>${N}</span><span>VIP</span></div><div style="font:700 16px var(--serif);color:#fff;margin:10px 0">賴小姐</div><div class="row2"><span><b style="font-size:14px;color:#fff">6</b><br>來店</span><span><b style="font-size:14px;color:#fff">$15,200</b><br>累計消費</span><span><b style="font-size:14px;color:#fff">2025.06</b><br>開始來</span></div></div><div class="card"><div class="lab">下次預約</div><span class="k">12/22（二）14:30</span>　${SV}</div><div class="card"><div class="lab">她的習慣</div>常做 ${esc(S1.n)}・常找 ${ST[1]}</div></div>`],
+ ['會員卡','熟客一眼看懂',`${hd('‹ 客人','')}<div class="sbd"><div class="mcd"><div class="row2" style="letter-spacing:.2em;opacity:.8"><span>${N}</span><span>VIP</span></div><div style="font:700 16px var(--serif);color:#fff;margin:10px 0">賴小姐</div><div class="row2"><span><b style="font-size:14px;color:#fff">6</b><br>來店</span><span><b style="font-size:14px;color:#fff">$15,200</b><br>累計消費</span><span><b style="font-size:14px;color:#fff">2025.06</b><br>開始來</span></div></div><div class="card"><div class="lab">下次預約</div><span class="k">12/22（二）14:30</span>　${SV}</div><div class="card"><div class="lab">她的習慣</div>常做 ${esc(S1.n)}・常找 ${ST[1]}</div><div class="card" style="background:color-mix(in srgb,var(--br) 14%,#fff);border-color:color-mix(in srgb,var(--br) 30%,#fff)"><div class="lab">備註</div><span class="k">喜歡熱敷</span></div></div>`],
  ['預約審核','一鍵確認或婉拒',`${hd('預約審核','<span class="pl" style="background:var(--hi);color:#fff">3</span>')}<div class="sbd">${[['22','14:30','賴小姐',IT[0].n],['23','11:00','陳小姐',IT[1].n],['24','16:00','王小姐',IT[3%IT.length].n]].map(([d,t,n,v])=>`<div class="card row2"><span><b class="k">12/${d} ${t}</b><br>${n}・${esc(v)}</span><span class="pl" style="background:var(--dk);color:#fff">✓</span></div>`).join('')}</div>`],
  ['每日業績月曆','預約數與金額一眼看',`${hd('2026 年 12 月')}<div class="sbd"><div class="mgx">${Array.from({length:28},(_,i)=>`<span>${i+1}${i%7===0?'':`<b>${(3+i*7%9)}則</b>`}</span>`).join('')}</div><div class="card row2"><span>本月業績</span><span class="k">211,700</span></div></div>`],
  [RL+'班表','早晚班一格一格點',`${hd('本週班表')}<div class="sbd"><div class="sgx"><span></span>${['二','三','四','五','六'].map(d=>`<i>週${d}</i>`).join('')}${[[ST[0],'全','早','早','休','早'],[ST[1],'全','晚','晚','全','休'],[ST[2],'晚','全','早','晚','全']].map(([n,...a])=>`<span class="k">${n}</span>${a.map(x=>`<i style="background:${x==='休'?'#efebe5':x==='全'?'var(--dk)':x==='早'?'var(--tan)':'color-mix(in srgb,var(--br) 35%,#fff)'};color:${x==='全'?'#fff':'var(--ink)'}">${x}</i>`).join('')}`).join('')}</div></div>`],
