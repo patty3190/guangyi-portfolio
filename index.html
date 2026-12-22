@@ -55,7 +55,7 @@ a{color:inherit}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 /* hero */
 .hero{padding:clamp(48px,7vw,96px) max(4vw,16px) clamp(56px,7vw,96px)}
-.hero .w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.hero .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
 .hero .w>div:first-child{padding-top:clamp(0px,4vw,56px)}
 @media(max-width:900px){.hero .w{grid-template-columns:1fr}.hv{max-width:580px;width:100%;margin:0 auto}}
 .hero h1{font-size:clamp(34px,4.1vw,54px);letter-spacing:.02em;line-height:1.22}
@@ -446,6 +446,60 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
 @media(max-width:1100px){.chip2{right:0;top:-6px}}
 .cf .ph{height:120px}
 @media(max-width:640px){.hv{flex-direction:column;align-items:center;gap:14px}.cf{position:relative;width:min(332px,100%);transform:none}.prof{margin-top:0;width:min(340px,100%)}}
+/* ===== cover-card style (天晴 cover look) ===== */
+:root{--paper:#fbf7ef;--milk:#f5ede0;--ink:#33261c;--soft:#7d6e5f;--line:#ebe0cf;--card:#fffdf8;--cara:#b9895c}
+body{background:var(--paper)}
+.lat{display:block;font:italic 500 clamp(18px,1.8vw,24px)/1.2 var(--lat);color:var(--cara);letter-spacing:.02em}
+.top{background:rgba(251,247,239,.94)}
+.hero{padding-top:clamp(36px,5vw,72px)}
+.hero .w>div:first-child{padding-top:0}
+.hl{display:grid;gap:clamp(26px,3vw,38px)}
+.cover{position:relative;overflow:hidden;isolation:isolate;border-radius:28px;border:1px solid var(--line);background:radial-gradient(ellipse 60% 70% at 85% 20%,rgba(255,255,255,.9),transparent 70%),linear-gradient(135deg,#fffaf2,#f7ecdb);box-shadow:0 30px 60px -40px rgba(80,55,30,.45);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);min-height:clamp(300px,30vw,380px)}
+.cover::before{content:"";position:absolute;inset:-30%;z-index:-1;background:repeating-linear-gradient(120deg,transparent 0 70px,rgba(150,110,60,.05) 70px 92px,transparent 92px 150px);filter:blur(10px)}
+.cover .ct2{padding:clamp(26px,3.4vw,44px);display:flex;flex-direction:column;justify-content:center;gap:10px;position:relative;z-index:1}
+.cover h1,.cover h2{white-space:nowrap;font:700 clamp(36px,4.2vw,56px)/1.08 var(--serif);color:color-mix(in srgb,var(--dk) 35%,#2b1d13);letter-spacing:.02em}
+.cover h2{font-size:clamp(28px,3.2vw,42px);line-height:1.2;white-space:normal}
+.cover p{margin:6px 0 0;font:500 clamp(15px,1.4vw,18px)/1.7 var(--serif);color:var(--ink)}
+.cover .art{position:relative}
+.cover .art svg{position:absolute;inset:0;width:100%;height:100%}
+.bign{position:absolute;right:22px;bottom:-14px;font:italic 500 clamp(80px,9vw,120px)/1 var(--lat);color:color-mix(in srgb,var(--cara) 22%,transparent);pointer-events:none;font-variant-numeric:lining-nums}
+.cover .ct2 .cta{margin-top:14px}
+@media(max-width:560px){.cover{grid-template-columns:1fr;min-height:0}.cover .art{height:220px;order:-1}.cover.c2 .art{order:-1}}
+.intro{display:grid;gap:12px;padding:0 4px}
+.tag{justify-self:start;font-size:12px;color:var(--soft);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:2px 12px;letter-spacing:.08em}
+.tag b{font:600 13px var(--lat);color:var(--cara);font-variant-numeric:lining-nums}
+.intro h2{font:700 clamp(24px,2.4vw,32px)/1.35 var(--serif);color:var(--ink)}
+.intro p{margin:0;color:var(--soft)}
+.intro .dot{display:flex;gap:10px;align-items:center;background:color-mix(in srgb,var(--ac) 9%,#fff);border:1px solid color-mix(in srgb,var(--ac) 22%,#fff);color:#2f5d3d;border-radius:14px;padding:9px 14px;font-weight:500;font-size:15px;justify-self:start}
+.intro .dot i{width:18px;height:18px;border-radius:50%;background:var(--ac);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 18%,transparent)}
+.intro .cta{margin-top:6px}
+.btn{border-radius:14px}
+.btn.pri{background:color-mix(in srgb,var(--dk) 55%,#24180f);border-color:transparent;box-shadow:0 10px 22px -12px rgba(40,25,12,.6)}
+.btn.pri span{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cara);color:#fff;font-size:13px}
+/* section heads */
+.shd0{position:relative}
+.shd0[data-n]::after{content:attr(data-n);position:absolute;right:0;top:-10px;font:italic 500 clamp(90px,11vw,150px)/1 var(--lat);color:color-mix(in srgb,var(--cara) 20%,transparent);pointer-events:none;font-variant-numeric:lining-nums}
+.screens .shd0[data-n]::after{right:max(4vw,16px)}
+.shd0 .lat{margin-bottom:6px}
+.eb{font-size:13px;letter-spacing:.24em;color:var(--soft)}
+.eb b{color:var(--cara)}
+.h2{color:color-mix(in srgb,var(--dk) 35%,#2b1d13)}
+/* cards: warmer */
+.pc,.shop,.icard,.pnl,.kp,.big,.rv,.tw,.prof,.cf{background:linear-gradient(180deg,#fffdf9,#fdf8ef)}
+.sec.milk{background:linear-gradient(180deg,var(--milk),color-mix(in srgb,var(--milk) 60%,var(--paper)))}
+.fg{background:none;border:0;gap:16px;overflow:visible}
+.fgp{position:relative;overflow:hidden;background:linear-gradient(160deg,#fffdf8,#f8efe1);border:1px solid var(--line);border-radius:24px}
+.fgp h3 i{position:absolute;right:16px;bottom:-12px;font:italic 500 80px/1 var(--lat);color:color-mix(in srgb,var(--cara) 18%,transparent)}
+.steps3>div{position:relative;border:1px solid var(--line);border-radius:24px;padding:24px;background:linear-gradient(160deg,#fffdf8,#f8efe1);overflow:hidden}
+.steps3 b{font-style:italic;color:var(--cara)}
+.end{background:none;color:var(--ink);text-align:left}
+.end .cover{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.end .cover p{color:var(--soft);font-family:var(--sans);margin:0;max-width:none}
+.end .cta{justify-content:flex-start}
+.end .btn{border-color:var(--ink);color:var(--ink)}
+.end .btn.pri{color:#fff}
+.end .btn:hover{background:var(--ink);color:var(--paper)}
+.band0{background:color-mix(in srgb,var(--dk) 55%,#24180f)}
 </style>
 </head>
 <body>
@@ -457,15 +511,18 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
 </div></header>
 
 <section class="hero" id="top"><div class="w">
-  <div>
-    <div class="eb">PORTFOLIO <b>2026</b></div>
-    <h1>專業交給你，<br>預約交給<span id="hname">天泉美髮</span></h1>
-    <p class="lead">為美髮、美睫、美甲與美體店家設計的 LINE 預約系統。客人在官方 LINE 裡自己選時間，店家在後台確認、排班、看業績與對帳。上方切換行業，整頁都會跟著換。</p>
-    <div class="cta"><a class="btn pri" href="#try">實際約約看</a><a class="btn" href="#admin">看店家後台</a></div>
-    <div class="facts">
-      <div><b>4<em>種</em></b><span>美髮・美睫・美甲・美體</span></div>
-      <div><b>7<em>頁</em></b><span>後台功能都能點</span></div>
-      <div><b>10<em>秒</em></b><span>客人完成一筆預約</span></div>
+  <div class="hl">
+    <div class="cover">
+      <div class="ct2"><i class="lat" id="hlat">Tianquan Hair</i><h1 id="hname">天泉美髮</h1><p>客人用 LINE 自己約，<br>店長手機馬上收到。</p></div>
+      <div class="art" id="hart" aria-hidden="true"></div>
+      <span class="bign" aria-hidden="true">01</span>
+    </div>
+    <div class="intro">
+      <span class="tag"><b>01</b>・預約系統介紹</span>
+      <h2>美髮、美睫、美甲、美體的 LINE 預約功能與店家管理系統</h2>
+      <p>客人在官方 LINE 裡自己選日期和時間，店家在後台確認、排班、看業績與對帳。上方切換行業，整頁的服務、人員與配色都會跟著換。</p>
+      <p class="dot"><i></i>客人用 LINE 傳預約紀錄，店家在 LINE 一鍵確認</p>
+      <div class="cta"><a class="btn pri" href="#try">立即試約 <span aria-hidden="true">→</span></a><a class="btn" href="#admin">看店家後台</a></div>
     </div>
   </div>
   <div class="hv" aria-hidden="true">
@@ -475,7 +532,7 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
 </div></section>
 
 <section class="sec milk" id="line"><div class="w">
-  <div class="shd0"><div class="eb">LINE 畫面 <b>01 / 05</b></div><h2 class="h2">官方 LINE 實際畫面</h2><p class="sub">客人加入好友後，在手機上看到的樣子。</p></div>
+  <div class="shd0" data-n="01"><i class="lat">Official LINE</i><div class="eb">LINE 畫面 <b>01 / 05</b></div><h2 class="h2">官方 LINE 實際畫面</h2><p class="sub">客人加入好友後，在手機上看到的樣子。</p></div>
   <div class="lgrid">
     <div class="dev"><div class="scr" id="lphone"></div></div>
     <ol class="calls" id="lcalls"></ol>
@@ -483,12 +540,12 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
 </div></section>
 
 <section class="sec screens" id="screens">
-  <div class="w shd0"><div class="eb">實際畫面 <b>02 / 05</b></div><h2 class="h2">實際畫面搶先看</h2><p class="sub">客人端與店家後台的主要畫面，滑鼠移上去可以暫停。</p></div>
+  <div class="w shd0" data-n="02"><i class="lat">Screens</i><div class="eb">實際畫面 <b>02 / 05</b></div><h2 class="h2">實際畫面搶先看</h2><p class="sub">客人端與店家後台的主要畫面，滑鼠移上去可以暫停。</p></div>
   <div class="mq"><div class="track" id="track"></div></div>
 </section>
 
 <section class="sec milk" id="try"><div class="w">
-  <div class="shd0"><div class="eb">試約看看 <b>03 / 05</b></div><h2 class="h2">客人自己選時間</h2><p class="sub">手機可以實際操作。送出後，右邊的店長手機會收到通知，下方後台的「預約審核」也會出現這筆。</p></div>
+  <div class="shd0" data-n="03"><i class="lat">Try booking</i><div class="eb">試約看看 <b>03 / 05</b></div><h2 class="h2">客人自己選時間</h2><p class="sub">手機可以實際操作。送出後，右邊的店長手機會收到通知，下方後台的「預約審核」也會出現這筆。</p></div>
   <div class="bk2">
     <div class="phone" id="phoneEl"><div class="ps">
       <div class="sbar"><span>9:41</span><i></i></div>
@@ -510,7 +567,7 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
 </div></section>
 
 <section class="sec" id="admin"><div class="w">
-  <div class="shd0"><div class="eb">店家後台 <b>04 / 05</b></div><h2 class="h2">店家後台</h2><p class="sub">給店長和店內人員用的網頁管理系統。左側切換功能，所有按鈕都能點；資料為示意，重新整理後會回到初始狀態。</p></div>
+  <div class="shd0" data-n="04"><i class="lat">Dashboard</i><div class="eb">店家後台 <b>04 / 05</b></div><h2 class="h2">店家後台</h2><p class="sub">給店長和店內人員用的網頁管理系統。左側切換功能，所有按鈕都能點；資料為示意，重新整理後會回到初始狀態。</p></div>
   <div class="browser">
     <div class="bbar"><i></i><i></i><i></i><span>admin.tianquan.example</span></div>
     <div class="adm">
@@ -521,12 +578,12 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
 </div></section>
 
 <section class="sec milk" id="feat"><div class="w">
-  <div class="shd0"><div class="eb">功能總覽 <b>05 / 05</b></div><h2 class="h2">從預約到月底對帳</h2><p class="sub">六大類功能，依店內的服務項目、人員與營業時間客製。</p></div>
+  <div class="shd0" data-n="05"><i class="lat">Features</i><div class="eb">功能總覽 <b>05 / 05</b></div><h2 class="h2">從預約到月底對帳</h2><p class="sub">六大類功能，依店內的服務項目、人員與營業時間客製。</p></div>
   <div class="fg" id="feats"></div>
 </div></section>
 
 <section class="sec" id="how"><div class="w">
-  <div class="shd0"><div class="eb">如何開始</div><h2 class="h2">三個步驟，開始收預約</h2></div>
+  <div class="shd0"><i class="lat">How it works</i><div class="eb">如何開始</div><h2 class="h2">三個步驟，開始收預約</h2></div>
   <div class="steps3">
     <div><b>01</b><h3>建立服務項目</h3><p>輸入服務名稱、價格與所需時間，可依髮長、根數、款式或時長分級。</p></div>
     <div><b>02</b><h3>設定營業時間與班表</h3><p>設定公休日與每位人員的早班、晚班，客人只看得到營業時間。</p></div>
@@ -535,9 +592,11 @@ footer .pg{font:500 15px var(--lat);letter-spacing:.2em}
 </div></section>
 
 <section class="sec end"><div class="w">
-  <h2>把排約的時間拿回來</h2>
-  <p>美髮、美睫、美甲、美體與各種預約制店家，都能依店內的服務項目、人員與營業時間客製。</p>
-  <div class="cta"><a class="btn" href="#try">再試約一次</a><a class="btn" href="#admin">回到後台</a></div>
+  <div class="cover c2">
+    <div class="art" id="eart" aria-hidden="true"></div>
+    <div class="ct2"><i class="lat">Tianquan Booking</i><h2>把排約的時間拿回來</h2><p>美髮、美睫、美甲、美體與各種預約制店家，都能依店內的服務項目、人員與營業時間客製。</p><div class="cta"><a class="btn pri" href="#try">再試約一次 <span aria-hidden="true">→</span></a><a class="btn" href="#admin">回到後台</a></div></div>
+    <span class="bign" aria-hidden="true">06</span>
+  </div>
 </div></section>
 
 <footer><div class="w"><span>天泉 Tianquan｜作品集 Demo・店名、地址（示範市示範區天泉路 18 號）、電話與客人資料皆為虛構</span><span class="pg">2026</span></div></footer>
@@ -646,7 +705,7 @@ function renderHero(){
   <div class="icard"><div class="lb"><span>下次預約</span><span class="okp">✓ 已確認</span></div><div class="nx2"><div class="dd"><small>12 月</small><b>22</b></div><div><div class="tt2">週二 14:30</div><div class="ss">${esc(s1.n)} ${esc(z1)}・${I().role} ${esc(st[1])}</div></div></div></div>
   <div class="memo"><i>!</i><div><small>備註</small><b>喜歡熱敷</b><em>每次預約明細都會顯示給${I().role}</em></div></div>
   <div class="icard"><div class="lb"><span>她的習慣</span><span>系統自動整理</span></div><div class="hab"><div>常做<b>${esc(s1.n)}</b></div><div>常找<b>${esc(st[1])}</b></div><div>回訪週期<b>約 6 週</b></div><div>平均消費<b>$2,530</b></div></div></div>`;
-  renderLine();
+  renderLine();renderArt();
 }
 const RIC={cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',bk:'<path d="M5 3h14v18l-7-4-7 4z"/>',pin:'<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',msg:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'};
 const ric=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${RIC[k]}</svg>`;
@@ -660,6 +719,43 @@ function renderLine(){
   <div class="rich">${tiles.map(([c,ic,en,zh,sm,lk])=>lk?`<a class="${c}" href="#try">${ric(ic)}<small>${en}</small><b>${zh}</b><span>${esc(sm)} ›</span></a>`:`<div class="${c}">${ric(ic)}<small>${en}</small><b>${esc(zh)}</b><span>${esc(sm)}</span></div>`).join('')}</div><div class="hbar"></div>`;
   $('lcalls').innerHTML=[['頭像','深色圓形頭像放店名首字，縮小也認得出「'+I().seal+'」。'],['歡迎訊息','加好友後的第一句話，告訴客人選單在哪。'],['圖文訊息','點圖片直接打開預約頁。'],['圖文選單','常駐在聊天室下方，六格一次看完。'],['線上預約','選單第一格就是預約頁，<a href="#try">往下實際約約看</a>。']].map(([b,s],i)=>`<li><span class="num">${i+1}</span><div><b>${b}</b><span>${s}</span></div></li>`).join('');
 }
+
+/* ---------- still-life illustrations ---------- */
+function sprig(x0,y0,cx,cy,x1,y1,n,cols,fl){let s=`<path d="M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}" fill="none" stroke="#9a8560" stroke-width="1.6" stroke-linecap="round"/>`;
+ for(let i=1;i<=n;i++){const t=i/(n+1),u=1-t,px=u*u*x0+2*u*t*cx+t*t*x1,py=u*u*y0+2*u*t*cy+t*t*y1,tx=2*u*(cx-x0)+2*t*(x1-cx),ty=2*u*(cy-y0)+2*t*(y1-cy),a=Math.atan2(ty,tx)*180/Math.PI,sd=i%2?1:-1,sz=1-t*.45;
+  s+=`<ellipse cx="0" cy="0" rx="${(13*sz).toFixed(1)}" ry="${(4.2*sz).toFixed(1)}" fill="${cols[i%cols.length]}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(a+sd*42).toFixed(1)}) translate(${(11*sz).toFixed(1)} 0)"/>`;
+  if(fl&&i%3===0)s+=`<circle cx="${(px+sd*6).toFixed(1)}" cy="${(py-6).toFixed(1)}" r="3.2" fill="#f4ecdc" stroke="#d8c7a8" stroke-width=".8"/>`}
+ return s}
+function fern(x0,y0,cx,cy,x1,y1,n,col){let s=`<path d="M${x0} ${y0}Q${cx} ${cy} ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="2"/>`;
+ for(let i=1;i<=n;i++){const t=i/(n+1),u=1-t,px=u*u*x0+2*u*t*cx+t*t*x1,py=u*u*y0+2*u*t*cy+t*t*y1,tx=2*u*(cx-x0)+2*t*(x1-cx),ty=2*u*(cy-y0)+2*t*(y1-cy),a=Math.atan2(ty,tx)*180/Math.PI,sz=(1-t*.7)*22;
+  for(const sd of[1,-1])s+=`<ellipse rx="${sz.toFixed(1)}" ry="${(sz*.2).toFixed(1)}" fill="${col}" opacity="${(.8+.2*sd).toFixed(2)}" transform="translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${(a+sd*62).toFixed(1)}) translate(${sz.toFixed(1)} 0)"/>`}
+ return s}
+function artSVG(kind,P){
+ const[dk,br,b3,tn]=RT[B.ind]||RT.hair;
+ const D=`<defs><filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter><linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b27f"/><stop offset=".55" stop-color="#c98d55"/><stop offset="1" stop-color="#a86c3a"/></linearGradient><linearGradient id="wd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98d55"/><stop offset="1" stop-color="#b07540"/></linearGradient><radialGradient id="mr" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#fbfaf6"/><stop offset=".6" stop-color="#e4e2dc"/><stop offset="1" stop-color="#c9c6be"/></radialGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddd5c8"/><stop offset="1" stop-color="#a99d8d"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${br}"/><stop offset=".45" stop-color="${b3}"/><stop offset="1" stop-color="${br}"/></linearGradient><linearGradient id="cp" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2b211b"/><stop offset=".4" stop-color="#5a4638"/><stop offset="1" stop-color="#2b211b"/></linearGradient></defs>`;
+ let s='';
+ if(kind==='hair'){
+  s+=sprig(250,350,200,200,130,40,13,['#b6a679','#9d9466','#c9b98d'],1)+sprig(262,352,262,230,228,96,9,['#a99c6f','#c2b386'],1);
+  s+=`<g transform="translate(58 250) rotate(-32)"><g transform="translate(12 18)" filter="url(#sh)" opacity=".35"><rect width="200" height="44" rx="20" fill="#7a5530"/><rect y="38" width="200" height="60" fill="#7a5530" opacity=".5"/></g>`;
+  for(let i=0;i<24;i++)s+=`<rect x="${12+i*7.6}" y="36" width="4.4" height="62" rx="2.2" fill="url(#wd2)"/>`;
+  s+=`<rect width="200" height="44" rx="20" fill="url(#wd)"/><path d="M18 14C70 8 130 20 184 12M22 28C80 22 140 34 182 26" stroke="#9a6233" stroke-opacity=".28" fill="none"/><rect x="10" y="5" width="180" height="6" rx="3" fill="#fff" opacity=".22"/></g>`}
+ else if(kind==='mirror'){
+  s+=`<path d="M176 0V44" stroke="#3a2a20" stroke-width="10"/><circle cx="176" cy="54" r="8" fill="#8a6a4c"/><ellipse cx="190" cy="186" rx="118" ry="118" fill="#000" opacity=".18" filter="url(#sh)"/><circle cx="176" cy="172" r="116" fill="#3a2a20"/><circle cx="176" cy="172" r="108" fill="url(#mr)"/><path d="M110 120C150 80 210 80 240 110" stroke="#fff" stroke-width="16" opacity=".35" fill="none" stroke-linecap="round"/>`;
+  s+=`<g opacity=".25">${fern(150,270,170,190,230,110,12,dk)}</g>`;
+  s+=`<rect x="56" y="268" width="70" height="96" rx="10" fill="#fff" opacity=".45" stroke="#cfc8bb"/><rect x="60" y="300" width="62" height="60" rx="8" fill="${b3}" opacity=".35"/>`;
+  s+=fern(92,300,60,200,30,90,13,'#6d8a4e')+fern(96,300,130,210,180,150,11,'#7f9a5c')+fern(90,302,90,230,96,140,10,'#5f7d45');
+  s+=`<rect x="196" y="318" width="40" height="46" rx="6" fill="#efe9df" stroke="#d6ccbc"/><rect x="242" y="300" width="30" height="64" rx="6" fill="#f6f1e8" stroke="#d6ccbc"/><rect x="248" y="288" width="18" height="14" rx="3" fill="#cfc4b2"/>`}
+ else if(kind==='nail'){
+  s+=sprig(70,350,90,220,170,60,12,['#b6a679','#9d9466','#c9b98d'],1);
+  s+=`<ellipse cx="200" cy="340" rx="90" ry="16" fill="#5a4030" opacity=".3" filter="url(#sh)"/>`;
+  const bt=(x,y,w,h,ch,o)=>`<g opacity="${o}"><rect x="${x+w*.3}" y="${y-ch}" width="${w*.4}" height="${ch+8}" rx="5" fill="url(#cp)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w*.24}" fill="url(#gl)"/><rect x="${x+w*.14}" y="${y+h*.12}" width="${w*.12}" height="${h*.7}" rx="4" fill="#fff" opacity=".45"/></g>`;
+  s+=bt(160,230,96,110,100,1)+bt(248,276,58,64,62,.95)}
+ else{
+  s+=sprig(250,350,230,220,150,50,10,['#a9b9a2','#8ea08a','#b8c6b0'],0).replace(/<ellipse cx="0" cy="0" rx="([\d.]+)" ry="[\d.]+"/g,(m,r)=>`<ellipse cx="0" cy="0" rx="${(r*.75).toFixed(1)}" ry="${(r*.62).toFixed(1)}"`);
+  s+=`<ellipse cx="150" cy="350" rx="110" ry="18" fill="#5a4a3a" opacity=".3" filter="url(#sh)"/><ellipse cx="150" cy="326" rx="88" ry="28" fill="url(#st)"/><ellipse cx="146" cy="286" rx="66" ry="22" fill="url(#st)"/><ellipse cx="150" cy="252" rx="46" ry="17" fill="url(#st)"/><ellipse cx="148" cy="225" rx="28" ry="11" fill="url(#st)"/><path d="M96 318C130 310 170 310 210 318M104 280C130 274 160 274 186 280" stroke="#fff" stroke-opacity=".35" fill="none"/>`}
+ return `<svg viewBox="0 0 320 380" preserveAspectRatio="xMidYMid meet">${D}${s}</svg>`.replace(/id="(\w+)"/g,'id="'+P+'$1"').replace(/url\(#(\w+)\)/g,'url(#'+P+'$1)');
+}
+function renderArt(){const k={hair:'hair',lash:'mirror',nail:'nail',body:'body'}[B.ind];$('hart').innerHTML=artSVG(k,'h');$('eart').innerHTML=artSVG(k==='mirror'?'hair':'mirror','e');$('hlat').textContent='Tianquan '+{hair:'Hair',lash:'Lash',nail:'Nail',body:'Body'}[B.ind]}
 
 /* ---------- booking phone ---------- */
 const B={ind:'hair',cm:null,date:null,des:null,time:null,cat:0,svc:null,size:null,name:'',phone:'',err:'',sent:null};
