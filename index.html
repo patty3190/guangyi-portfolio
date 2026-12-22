@@ -569,7 +569,7 @@ body{background:var(--paper)}
 .xkv{display:grid;grid-template-columns:3.4em 1fr;gap:2px 8px;font-size:10px}.xkv span{color:var(--soft)}
 .xn{background:#fff;border-radius:3px 12px 12px 12px;overflow:hidden}
 .xnh{background:var(--dk);color:#fff;font:700 11px var(--serif);padding:6px 10px}
-.xn.ok .xnh{background:#3f6b4a}
+.xn.xnok .xnh{background:#3f6b4a}
 .xnb{padding:7px 10px}
 .xnf{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);text-align:center}.xnf b{padding:6px;color:var(--dk)}.xnf span{padding:6px;color:var(--soft);border-left:1px solid var(--line)}
 .xvip{border-radius:16px;padding:12px;color:#f1e9dc;background:radial-gradient(circle at 110% -10%,transparent 38%,rgba(255,255,255,.08) 38.4%,transparent 39%),linear-gradient(150deg,color-mix(in srgb,var(--dk) 70%,#1a1612),color-mix(in srgb,var(--dk) 40%,#120f0c))}
@@ -614,6 +614,22 @@ body{background:var(--paper)}
 @media(max-width:560px){.cover .art .p-hair{-webkit-mask-image:linear-gradient(0deg,transparent,#000 22%);mask-image:linear-gradient(0deg,transparent,#000 22%)}.cover .art{height:260px}}
 .cover .art .p-nail{object-position:50% 60%}
 .cover .art .p-body{object-position:30% 70%}
+
+/* style A: photo full-bleed brand header */
+.ph{background:linear-gradient(180deg,rgba(28,22,16,.22),rgba(28,22,16,.58)),var(--phimg,none) var(--phpos,center)/cover,#6b5a48!important;display:grid;place-content:center;text-align:center;color:#fff}
+.ph::before,.ph::after{display:none!important}
+.ph small{order:-1;display:block!important;font:700 26px/1.25 var(--serif)!important;letter-spacing:.18em!important;padding-left:.18em!important;color:#fff!important;margin:0!important;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.ph small::before,.ph small::after{display:none!important}
+.ph .script{font:500 11px/1.4 var(--lat)!important;letter-spacing:.45em!important;padding-left:.45em!important;text-transform:uppercase;color:rgba(255,255,255,.92)!important;margin-top:4px}
+.ph .script::after{content:var(--indlat," Hair")}
+.cf .ph{height:150px}.cf .ph small{font-size:30px!important}
+.shop .ph small{font-size:24px!important}
+.cfm .ph small,.imsg .ph small{font-size:20px!important}.cfm .ph .script,.imsg .ph .script{font-size:9px!important}
+.cfm .tt{color:#fff}
+.scv .ph small{font-size:15px!important;letter-spacing:.12em!important}.scv .ph .script{font-size:7px!important;margin-top:1px}
+.scv .cfc .k{color:#fff}
+.rich .t3.ph{color:#fff!important}.rich .t3.ph small{order:0;font:600 8px var(--lat)!important;letter-spacing:.2em!important;padding:0!important;text-shadow:none;opacity:.85}
+.rich .t3.ph{display:flex!important;place-content:normal;text-align:left}
 </style>
 </head>
 <body>
@@ -872,7 +888,7 @@ function artSVG(kind,P){
 const PHOTO={hair:'img/cover-comb.jpg',lash:'img/cover-mirror.jpg',nail:'img/cover-nail.jpg',body:'img/cover-body.jpg'};
 const PHOK={hair:1,lash:1,nail:1,body:1};
 const pimg=(k,cls)=>`<img class="${cls}" src="${PHOTO[k]}" alt="" loading="lazy" decoding="async">`;
-function renderArt(){const k=B.ind;$('hart').innerHTML=PHOK[k]?pimg(k,'pf p-'+k):artSVG({nail:'nail',body:'body'}[k]||'hair','h');$('eart').innerHTML=pimg(k==='lash'?'hair':'lash','pf p-'+(k==='lash'?'hair':'lash'));$('hlat').textContent='Tianquan '+{hair:'Hair',lash:'Lash',nail:'Nail',body:'Body'}[k]}
+function renderArt(){const k=B.ind;$('hart').innerHTML=PHOK[k]?pimg(k,'pf p-'+k):artSVG({nail:'nail',body:'body'}[k]||'hair','h');$('eart').innerHTML=pimg(k==='lash'?'hair':'lash','pf p-'+(k==='lash'?'hair':'lash'));const L={hair:'Hair',lash:'Lash',nail:'Nail',body:'Body'}[k];$('hlat').textContent='Tianquan '+L;const rs=document.documentElement.style;rs.setProperty('--phimg',`url(${PHOTO[k]})`);rs.setProperty('--indlat',`" ${L}"`);rs.setProperty('--phpos',{hair:'40% 55%',lash:'center 32%',nail:'50% 45%',body:'40% 70%'}[k])}
 
 /* ---------- booking phone ---------- */
 const B={ind:'hair',cm:null,date:null,des:null,time:null,cat:0,svc:null,size:null,name:'',phone:'',err:'',sent:null};
@@ -1119,7 +1135,7 @@ function renderScreens(){const N=esc(I().name),RL=I().role,ST=I().staff.map(esc)
  ['月曆選日期','公休日自動關閉',`${lh(N,'線上預約')}<div class="xbody">${brand(54)}<div class="xcard xnear"><span>最近可預約</span><b>12/22（二）10:00</b><i>›</i></div><div class="xcard"><div class="xch"><i>‹</i><b>2026 年 12 月</b><i>›</i></div><div class="xcal">${cal}</div><div class="xleg">週一公休・其他日子都可選</div></div></div>`],
  ['圓角按鈕選時間','不顯示額滿與班表',`${lh(N,'線上預約')}<div class="xbody"><div class="xcard"><div class="xt">12/24（四）選擇時間<span>10:00–21:00</span></div><div class="xg">上午</div><div class="xtp">${tp(['10:00','10:30','11:00','11:30'])}</div><div class="xg">下午</div><div class="xtp">${tp(['12:00','12:30','13:00','13:30','14:00','14:30','15:00','15:30'],'14:30')}</div><div class="xg">晚上</div><div class="xtp">${tp(['17:00','17:30','18:00','18:30'])}</div><div class="xsel"><span>你選的時間</span><b>12/24（四）14:30</b></div></div><div class="xcard"><div class="xt">選擇${RL}</div><div class="xop">${['不指定',...ST].map((s,i)=>`<i${i===2?' class="on"':''}>${s}</i>`).join('')}</div></div><div class="xbtn">送出預約</div></div>`],
  ['自動傳確認卡','店家確認後送出',`${lh(N,'官方帳號')}<div class="xc"><div class="xu">已預約\n12月24日（四）14:30\n賴小姐・${SV}\n請待${RL}確認回覆</div><span class="xrt">已讀 14:02</span><div class="xm"><span class="seal">${SE}</span><div class="xcf">${brand(58)}<div class="xcfb"><div class="xok"><i>✓</i>已預約成功</div><small>預約時間</small><div class="xw">12/24（四）14:30</div>${kv([['客人','賴小姐'],[RL,ST[1]],['服務',SV],['金額',PR]])}</div></div></div></div>`],
- ['店長通知','新預約立刻知道',`${lh(N+'・預約通知','店家專用')}<div class="xc"><span class="xd">今天</span><div class="xm"><span class="seal">${SE}</span><div class="xn ok"><div class="xnh">已確認預約</div><div class="xnb">林小姐・12/23 11:00<br>系統已傳 LINE 通知客人。</div></div></div><div class="xm"><span class="seal">${SE}</span><div class="xn"><div class="xnh">新預約待確認・剛剛</div><div class="xnb">${kv([['日期','12月24日（四）'],['時間','14:30–16:30'],['客人','賴小姐'],[RL,ST[1]],['服務',SV]])}</div><div class="xnf"><b>確認</b><span>婉拒</span></div></div></div></div>`],
+ ['店長通知','新預約立刻知道',`${lh(N+'・預約通知','店家專用')}<div class="xc"><span class="xd">今天</span><div class="xm"><span class="seal">${SE}</span><div class="xn xnok"><div class="xnh">已確認預約</div><div class="xnb">林小姐・12/23 11:00<br>系統已傳 LINE 通知客人。</div></div></div><div class="xm"><span class="seal">${SE}</span><div class="xn"><div class="xnh">新預約待確認・剛剛</div><div class="xnb">${kv([['日期','12月24日（四）'],['時間','14:30–16:30'],['客人','賴小姐'],[RL,ST[1]],['服務',SV]])}</div><div class="xnf"><b>確認</b><span>婉拒</span></div></div></div></div>`],
  ['會員卡','熟客一眼看懂',`${ah('‹ 客人')}<div class="xbody"><div class="xvip"><div class="xr0"><span>${N}</span><b>VIP</b></div><div class="xwho"><i>賴</i><div><b>賴小姐</b><small>回訪第 6 次・常找 ${ST[1]}</small></div></div><div class="xst"><div><b>6</b>來店</div><div><b>$15,200</b>累計</div><div><b>2025.06</b>開始來</div></div></div><div class="xcard xnx"><div class="xdd"><small>12 月</small><b>24</b></div><div><small>下次預約</small><b>週四 14:30</b><span>${SV}</span></div></div><div class="xmemo"><i>!</i><div><small>備註</small><b>喜歡熱敷</b></div></div><div class="xcard"><div class="xt">她的習慣<span>自動整理</span></div><div class="xhab"><div>常做<b>${esc(S1.n)}</b></div><div>常找<b>${ST[1]}</b></div><div>回訪週期<b>約 6 週</b></div><div>平均消費<b>$2,530</b></div></div></div></div>`],
  ['預約審核','一鍵確認或婉拒',`${ah('預約審核','<span class="xbd">3</span>')}<div class="xbody"><div class="xtabs"><i class="on">待審核 3</i><i>已確認</i><i>已婉拒</i></div>${[['24','14:30','賴小姐',SV,1],['25','11:00','陳小姐',esc(IT[1].n),0],['26','16:00','王小姐',esc(IT[3%IT.length].n),0]].map(([d,t,n,v,nw])=>`<div class="xcard xrv"><div class="xdd"><small>12 月</small><b>${d}</b></div><div><b>${t} ${nw?'<em>剛剛</em>':''}</b><span>${n}・${v}</span></div><div class="xab"><i>✕</i><i class="on">✓</i></div></div>`).join('')}<div class="xleg">確認後，客人自動收到「已預約成功」</div></div>`],
  ['每日業績月曆','預約數與金額一眼看',`${ah('2026 年 12 月','<span class="xsm">‹ ›</span>')}<div class="xbody"><div class="xk2"><div><small>本月業績</small><b>211,700</b></div><div><small>預約數</small><b>186</b></div></div><div class="xmg">${'一二三四五六日'.split('').map(w=>`<em>${w}</em>`).join('')}${Array.from({length:28},(_,i)=>{const d=i+1,cl=i%7===0;return `<span class="${d===22?'td':''}${cl?' cl':''}">${d}${cl?'<i>休</i>':`<i>${(4+i*7%9)}則</i><b>${(5+i*13%11)}.${i%10}k</b>`}</span>`}).join('')}</div></div>`],
