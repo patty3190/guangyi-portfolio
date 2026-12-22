@@ -606,6 +606,14 @@ body{background:var(--paper)}
 .script{line-height:1.3}
 .xr span{font-size:12px}
 .xbody>.ph small,.xim .ph small,.xcf .ph small{font-size:8px;letter-spacing:.4em;margin-top:0}
+.cover .art .pf{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .art .p-hair{object-position:40% 60%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.cover .art .p-lash,.cover .art .p-nail,.cover .art .p-body{object-position:center}
+.cover:has(.p-lash),.cover:has(.p-nail),.cover:has(.p-body){}
+.cover.c2 .art .p-hair{-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%);mask-image:linear-gradient(270deg,transparent,#000 22%)}
+@media(max-width:560px){.cover .art .p-hair{-webkit-mask-image:linear-gradient(0deg,transparent,#000 22%);mask-image:linear-gradient(0deg,transparent,#000 22%)}.cover .art{height:260px}}
+.cover .art .p-nail{object-position:50% 60%}
+.cover .art .p-body{object-position:30% 70%}
 </style>
 </head>
 <body>
@@ -861,7 +869,10 @@ function artSVG(kind,P){
   s+=`<ellipse cx="150" cy="350" rx="110" ry="18" fill="#5a4a3a" opacity=".3" filter="url(#sh)"/><ellipse cx="150" cy="326" rx="88" ry="28" fill="url(#st)"/><ellipse cx="146" cy="286" rx="66" ry="22" fill="url(#st)"/><ellipse cx="150" cy="252" rx="46" ry="17" fill="url(#st)"/><ellipse cx="148" cy="225" rx="28" ry="11" fill="url(#st)"/><path d="M96 318C130 310 170 310 210 318M104 280C130 274 160 274 186 280" stroke="#fff" stroke-opacity=".35" fill="none"/>`}
  return `<svg viewBox="0 0 320 380" preserveAspectRatio="xMidYMid meet">${D}${s}</svg>`.replace(/id="(\w+)"/g,'id="'+P+'$1"').replace(/url\(#(\w+)\)/g,'url(#'+P+'$1)');
 }
-function renderArt(){const k={hair:'hair',lash:'mirror',nail:'nail',body:'body'}[B.ind];$('hart').innerHTML=artSVG(k,'h');$('eart').innerHTML=artSVG(k==='mirror'?'hair':'mirror','e');$('hlat').textContent='Tianquan '+{hair:'Hair',lash:'Lash',nail:'Nail',body:'Body'}[B.ind]}
+const PHOTO={hair:'img/cover-comb.jpg',lash:'img/cover-mirror.jpg',nail:'img/cover-nail.jpg',body:'img/cover-body.jpg'};
+const PHOK={hair:1,lash:1,nail:1,body:1};
+const pimg=(k,cls)=>`<img class="${cls}" src="${PHOTO[k]}" alt="" loading="lazy" decoding="async">`;
+function renderArt(){const k=B.ind;$('hart').innerHTML=PHOK[k]?pimg(k,'pf p-'+k):artSVG({nail:'nail',body:'body'}[k]||'hair','h');$('eart').innerHTML=pimg(k==='lash'?'hair':'lash','pf p-'+(k==='lash'?'hair':'lash'));$('hlat').textContent='Tianquan '+{hair:'Hair',lash:'Lash',nail:'Nail',body:'Body'}[k]}
 
 /* ---------- booking phone ---------- */
 const B={ind:'hair',cm:null,date:null,des:null,time:null,cat:0,svc:null,size:null,name:'',phone:'',err:'',sent:null};
