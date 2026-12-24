@@ -717,6 +717,108 @@ body{background:var(--paper)}
  .mn-hang{gap:8px}.mn-it i{height:20px}.mn-it img{border-width:3px;border-radius:10px}.mn-it b{font-size:13px;line-height:1.3}.mn-it small{font-size:13px}
  .mn-det{grid-template-columns:1fr}.mn-big{width:62vw}.mn-ptag{right:-28px;top:46px}.mn-ptag span{font-size:13px;padding:12px 7px}
 }
+
+/* ===== 美髮吊牌 v2：牛皮紙吊牌＋銅扣＋麻繩，進場掛上去的晃動 ===== */
+.mn-line{display:none}
+.mn-tags{padding:58px 6px 40px;position:relative}
+.mn-track{position:relative;display:flex;gap:16px;width:max-content;min-width:100%;padding:0 18px}
+.mn-track::before{content:none;height:7px;border-radius:4px;background:linear-gradient(180deg,#e3c58e,#a77c45 55%,#7a5628);box-shadow:0 3px 6px -2px rgba(60,40,20,.45)}
+.mn-track::after{content:none;height:13px;background:radial-gradient(circle at 6.5px 6.5px,#d9b77a 0 5px,#8a6232 5.5px 6.5px,transparent 7px) left/13px 13px no-repeat,radial-gradient(circle at 6.5px 6.5px,#d9b77a 0 5px,#8a6232 5.5px 6.5px,transparent 7px) right/13px 13px no-repeat;pointer-events:none}
+.mn-t{flex:0 0 auto;width:132px;max-width:none}
+.mn-tw{display:block;transform-origin:50% 0}
+.mn-t .hk{display:block;width:12px;height:16px;margin:-12px auto 0;border:2px solid #8a6232;border-top-color:transparent;border-radius:0 0 8px 8px;position:relative}
+.mn-t .hk::before{content:"";position:absolute;left:-2px;top:-6px;width:8px;height:8px;border:2px solid #8a6232;border-bottom-color:transparent;border-right-color:transparent;border-radius:50%;transform:rotate(45deg)}
+.mn-t i{width:2px;height:var(--h,40px);background:repeating-linear-gradient(170deg,#b48d5c 0 3px,#8f6a3d 3px 5px);border-radius:2px}
+.mn-t span.b{padding:0;border:0;background:none;box-shadow:none;border-radius:0;margin-top:-6px}
+.mn-t span.b::before{display:none}
+.mn-t .sh{position:absolute;left:10px;right:-4px;top:18px;bottom:-10px;border-radius:14px;background:rgba(70,45,20,.28);filter:blur(10px);transition:transform .3s,opacity .3s}
+.mn-t .pp{position:relative;display:block;padding:34px 12px 14px;text-align:center;clip-path:polygon(24% 0,76% 0,100% 13%,100% 100%,0 100%,0 13%);background:radial-gradient(120% 80% at 30% 10%,#fffaf1,#f4e7cf 60%,#ead7b5);color:#3b2b1c;transition:background .35s,color .35s}
+.mn-t .pp::before{content:"";position:absolute;inset:7px;clip-path:polygon(23% 0,77% 0,100% 12%,100% 100%,0 100%,0 12%);border:1px dashed rgba(140,100,55,.45);pointer-events:none}
+.mn-t .ey{position:absolute;left:50%;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle,var(--paper) 0 3.5px,#7a5628 4px,#e7c98f 5.5px,#a47a43 7.5px);box-shadow:0 1px 1px rgba(0,0,0,.25)}
+.mn-t .en{display:block;font:italic 500 14px/1 var(--lat);color:#a77c45;margin-bottom:4px;letter-spacing:.04em}
+.mn-t b{font-size:17px;letter-spacing:.06em}
+.mn-t .rl{display:block;height:1px;margin:8px 14px 4px;background:linear-gradient(90deg,transparent,#c8a777,transparent)}
+.mn-t em{font-size:28px;color:#3a4536}
+.mn-t small{font-size:11.5px;color:#8a7660;margin-top:2px}
+.mn-t .no{display:block;font:500 11px var(--lat);letter-spacing:.25em;color:#b89a72;margin-top:6px}
+.mn-t:hover span.b,.mn-t:focus-visible span.b{transform:translateY(-6px)}
+.mn-t:hover .sh{transform:translateY(8px);opacity:.75}
+.mn-t span.b::after{clip-path:polygon(24% 0,76% 0,100% 13%,100% 100%,0 100%,0 13%);border-radius:0}
+.mn-t.on .pp{background:radial-gradient(120% 80% at 30% 10%,#4b5a45,#33402f 60%,#263022);color:#f3e7cf}
+.mn-t.on .pp::before{border-color:rgba(226,196,141,.55)}
+.mn-t.on .en{color:#e2c48d}.mn-t.on em{color:#e9cf98}.mn-t.on small{color:#cdbf9f}.mn-t.on .no{color:#c9b07c}
+.mn-t.on .rl{background:linear-gradient(90deg,transparent,#e2c48d,transparent)}
+.mn-t.on b::after{content:""}
+.mn-t .ok{position:absolute;right:-6px;bottom:20px;background:#d4b06a;color:#2b2214;font:700 11px var(--sans);letter-spacing:.12em;padding:3px 10px 3px 8px;border-radius:3px 0 0 3px;transform:scale(0);transform-origin:right center;transition:transform .3s cubic-bezier(.3,1.8,.5,1);box-shadow:0 4px 8px -3px rgba(0,0,0,.35)}
+.mn-t.on .ok{transform:scale(1)}
+.mn-tags.mn-wait .mn-tw{opacity:0}
+.mn-tags.mn-play .mn-tw{animation:mnHang 1.9s var(--d,0s) both}
+@keyframes mnHang{0%{opacity:0;transform:translateY(-70px) rotate(0)}12%{opacity:1}26%{transform:translateY(4px) rotate(0);animation-timing-function:ease-out}38%{transform:translateY(0) rotate(var(--s,12deg))}52%{transform:rotate(calc(var(--s,12deg)*-.65))}66%{transform:rotate(calc(var(--s,12deg)*.38))}79%{transform:rotate(calc(var(--s,12deg)*-.18))}90%{transform:rotate(calc(var(--s,12deg)*.07))}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.mn-tags.mn-play .mn-tw{animation:none}.mn-tags.mn-wait .mn-tw{opacity:1}}
+@media(max-width:760px){.mn-t{width:118px}.mn-t em{font-size:25px}}
+
+.mn-tw{will-change:transform;transition:transform .3s}
+.mn-tags.mn-play .mn-tw{animation-fill-mode:backwards}
+.mn-t:hover .mn-tw,.mn-t:focus-visible .mn-tw{transform:translateY(-6px)}
+.mn-t:hover span.b,.mn-t:focus-visible span.b{transform:none}
+.mn-t span.b::after{content:none}
+.mn-t:hover .sh{transform:none;opacity:1}
+.mn-t .ok{white-space:nowrap;right:auto;left:50%;bottom:-13px;border-radius:3px;padding:3px 12px;transform:translateX(-50%) scale(0);transform-origin:center}
+.mn-t.on .ok{transform:translateX(-50%) scale(1)}
+.mn-tags{padding-left:30px;padding-right:30px;background:radial-gradient(circle at 50% 50%,#f0d8a6 0 3px,#a77c45 5px,#7a5628 6.5px,transparent 7px) 8px 44px/14px 14px no-repeat local,linear-gradient(180deg,#e3c58e,#a77c45 55%,#7a5628) 0 47px/100% 7px no-repeat local}
+
+/* ===== 美甲掛架：共用（進場掛上去的晃動） ===== */
+.mn-hang.mn-wait .mn-tw{opacity:0}
+.mn-hang.mn-play .mn-tw{animation:mnHang 1.9s var(--d,0s) backwards}
+@media (prefers-reduced-motion:reduce){.mn-hang.mn-play .mn-tw{animation:none}.mn-hang.mn-wait .mn-tw{opacity:1}}
+.mn-it{max-width:240px}
+.mn-it>.mn-tw>i{display:block;margin:auto}
+.mn-it .hk{display:block;margin:auto}
+.mn-it .fr{display:block;position:relative}
+.mn-it .fr img{margin:0}
+.mn-it .pl{display:block}
+.mn-it .pt{display:none}
+.mn-it:hover .mn-tw,.mn-it.mn-hv .mn-tw{transform:translateY(-6px)}
+.mn-hang{padding-top:0}
+/* 1 畫廊相框：銅桿＋V 字雙繩＋白卡紙框＋銅名牌 */
+.nv1 .mn-rail{height:7px;background:linear-gradient(180deg,#e3c58e,#a77c45 55%,#7a5628);box-shadow:0 3px 6px -2px rgba(60,40,20,.45)}
+.nv1 .mn-rail::before,.nv1 .mn-rail::after{top:-4px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0d8a6,#a77c45 60%,#7a5628)}
+.nv1 .mn-rail::before{left:-10px}.nv1 .mn-rail::after{right:-10px}
+.nv1 .mn-it .hk{width:12px;height:12px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0d8a6,#8a6232)}
+.nv1 .mn-it>.mn-tw>i{width:62%;height:40px;background:none;border:solid #9b7748;border-width:0 1.5px;clip-path:polygon(50% 0,0 100%,1.5px 100%,50% 3px,calc(100% - 1.5px) 100%,100% 100%);position:relative}
+.nv1 .mn-it>.mn-tw>i{background:linear-gradient(to bottom right,transparent calc(50% - 1px),#9b7748 50%,transparent calc(50% + 1px)) left/50% 100% no-repeat,linear-gradient(to bottom left,transparent calc(50% - 1px),#9b7748 50%,transparent calc(50% + 1px)) right/50% 100% no-repeat;border:0;clip-path:none}
+.nv1 .mn-it .fr{background:#fffdf8;padding:12px 12px 14px;border:2px solid #c9a56a;box-shadow:inset 0 0 0 5px #fffdf8,inset 0 0 0 6px #e8d6b4,0 30px 40px -24px rgba(60,40,20,.55)}
+.nv1 .mn-it img{border:0;border-radius:2px;box-shadow:none}
+.nv1 .mn-it:hover img,.nv1 .mn-it.mn-hv img{box-shadow:none}
+.nv1 .mn-it .pl{margin:12px auto 0;display:inline-block;background:linear-gradient(180deg,#ecd3a0,#b88c52);color:#3b2a16;border-radius:3px;padding:3px 12px 4px;box-shadow:0 2px 3px rgba(0,0,0,.18)}
+.nv1 .mn-it .pl b{margin:0;font-size:15px}.nv1 .mn-it .pl small{color:#5a4128;font-size:13px}
+/* 2 麻繩木夾：下垂麻繩＋拍立得＋木夾 */
+.nv2 .mn-rail{height:40px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 40' preserveAspectRatio='none'%3E%3Cpath d='M0 4 Q500 64 1000 4' fill='none' stroke='%23a88457' stroke-width='3' stroke-dasharray='6 2'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;border-radius:0}
+.nv2 .mn-rail::before,.nv2 .mn-rail::after{top:-4px;width:10px;height:10px;border-radius:50%;background:#7a5a36}
+.nv2 .mn-hang{margin-top:-40px}
+.nv2 .mn-it{padding-top:var(--y)}
+.nv2 .mn-it>.mn-tw>i{display:none}
+.nv2 .mn-it .hk{position:relative;z-index:2;width:16px;height:34px;margin-bottom:-18px;border-radius:3px;background:linear-gradient(90deg,#c79a63,#e2bd88 45%,#b5854e);box-shadow:0 2px 3px rgba(0,0,0,.25)}
+.nv2 .mn-it .hk::after{content:"";position:absolute;left:3px;right:3px;top:14px;height:5px;border-radius:2px;background:#8f8f8f}
+.nv2 .mn-it .fr{background:#fff;padding:10px 10px 0;box-shadow:0 26px 34px -22px rgba(60,40,20,.55)}
+.nv2 .mn-it img{border:0;border-radius:0;box-shadow:none}
+.nv2 .mn-it:hover img,.nv2 .mn-it.mn-hv img{box-shadow:none}
+.nv2 .mn-it .pl{padding:10px 0 12px}
+.nv2 .mn-it .pl b{margin:0;font:italic 600 17px var(--serif)}
+/* 3 拱形鏡框：金色拱框＋細鍊＋小吊牌價格 */
+.nv3 .mn-rail{height:3px;background:linear-gradient(90deg,transparent,#b8935c 8%,#b8935c 92%,transparent);opacity:.9}
+.nv3 .mn-rail::before,.nv3 .mn-rail::after{display:none}
+.nv3 .mn-it>.mn-tw>i{width:2px;height:38px;background:repeating-linear-gradient(180deg,#c9a56a 0 4px,transparent 4px 6px)}
+.nv3 .mn-it .fr{padding:7px;border-radius:999px 999px 20px 20px;background:linear-gradient(145deg,#f2dcaa,#b88c52 45%,#e9cf98 70%,#a47a43);box-shadow:0 30px 40px -24px rgba(60,40,20,.55)}
+.nv3 .mn-it img{border:0;border-radius:999px 999px 14px 14px;box-shadow:none}
+.nv3 .mn-it:hover img,.nv3 .mn-it.mn-hv img{box-shadow:none}
+.nv3 .mn-it .pl{position:absolute;left:0;right:0;bottom:-58px}
+.nv3 .mn-it .pl small{display:none}
+.nv3 .mn-it .pt{display:inline-block;position:absolute;right:-8px;bottom:36px;transform:rotate(8deg);transform-origin:50% 0;background:var(--dk);color:#f3e7cf;font:700 13px var(--serif);padding:6px 10px;border-radius:4px 4px 8px 8px;box-shadow:0 8px 12px -6px rgba(0,0,0,.4)}
+.nv3 .mn-hang{padding-bottom:60px}
+@media(max-width:760px){.nv1 .mn-it .fr{padding:5px 5px 6px;box-shadow:inset 0 0 0 2px #fffdf8,inset 0 0 0 3px #e8d6b4,0 20px 30px -20px rgba(60,40,20,.55)}.nv1 .mn-it .pl{padding:2px 6px;margin-top:6px}.nv1 .mn-it .pl b{font-size:12px}.nv1 .mn-it .pl small{font-size:11px}
+ .nv2 .mn-it .fr{padding:5px 5px 0}.nv2 .mn-it .pl b{font-size:13px}.nv2 .mn-it .hk{width:11px;height:24px;margin-bottom:-12px}
+ .nv3 .mn-it .fr{padding:4px}.nv3 .mn-it .pt{font-size:11px;padding:4px 6px;right:-6px;bottom:24px}.nv3 .mn-it .pl{bottom:-48px}}
 </style>
 </head>
 <body>
@@ -990,28 +1092,32 @@ function mnSwing(el,d){if(!el)return;const a=(d<0?-1:1)*(Math.abs(parseFloat(el.
 function mnIntro(sel){const box=$('mnBody');if(!('IntersectionObserver' in window)){return}const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();box.querySelectorAll(sel).forEach((e,i)=>setTimeout(()=>mnSwing(e,i%2?-1:1),i*110))},{threshold:.35});io.observe(box)}
 function mnTry(n,z){const f=mnFind(n);if(!f)return;B.cat=f[0];B.svc=[f[0],f[1]];B.size=f[2].s?(z||Object.keys(f[2].s)[0]):null;B.sent=null;B.err='';renderPhone();$('try').scrollIntoView({behavior:'smooth'})}
 const MN_HAIR=['造型剪髮','單色染','質感燙','設計挑染','結構護髮','頭皮理療'];
-const MN_NAIL=[['單色凝膠','img/nail-solid.jpg','Solid Gel'],['造型凝膠','img/nail-art.jpg','Nail Art'],['光療延甲','img/nail-ext.jpg','Extension'],['足部造型','img/nail-foot.jpg','Pedicure']];
+let MN_NV=+(new URLSearchParams(location.search).get('nv'))||1;const MN_NAIL=[['單色凝膠','img/nail-solid.jpg','Solid Gel'],['造型凝膠','img/nail-art.jpg','Nail Art'],['光療延甲','img/nail-ext.jpg','Extension'],['足部造型','img/nail-foot.jpg','Pedicure']];
 function renderMenu(){const sec=$('menu'),k=B.ind;if(k!=='hair'&&k!=='nail'){sec.hidden=true;return}sec.hidden=false;
   if(k==='hair'){$('mnLat').textContent='Hair Menu';$('mnEb').textContent='美髮價目';$('mnH').textContent='點吊牌，組合你的預約';$('mnSub').textContent='選髮長後吊牌會晃一下換成對應價格，右邊即時算出合計。';mnHair()}
   else{$('mnLat').textContent='Nail Collection';$('mnEb').textContent='美甲款式';$('mnH').textContent='掛起來的美甲作品';$('mnSub').textContent='滑過照片會輕輕擺動，點一張看價格與款式。';MN.ni=-1;mnNail()}}
-function mnHair(){const its=MN_HAIR.map(mnFind).filter(Boolean),H=[38,60,32,52,44,36],R=[3,-5,2,-3,2,-1];
-  $('mnBody').innerHTML=`<div class="mn-c"><div><div class="mn-line"></div><div class="mn-tags" id="mnTags">${its.map(([a,j,it],i)=>{const z=mnSize(it,MN.hlen);return `<button type="button" class="mn-t mn-sw ${MN.hsel.includes(it.n)?'on':''}" data-n="${esc(it.n)}" style="--h:${H[i]}px;--r:${R[i]}deg;--a:12deg" aria-pressed="${MN.hsel.includes(it.n)}"><i></i><span class="b"><b>${esc(it.n)}</b><em>${money(priceOf(it,z))}</em><small>${it.s?z+'・':''}${it.m} 分鐘</small></span></button>`}).join('')}</div>
+const MN_EN={'造型剪髮':'Cut','單色染':'Color','質感燙':'Perm','設計挑染':'Highlight','結構護髮':'Treatment','頭皮理療':'Scalp Spa'};
+function mnHang(id){const box=$(id||'mnTags');if(!box)return;const go=()=>{box.classList.remove('mn-play');void box.offsetWidth;box.classList.remove('mn-wait');box.classList.add('mn-play')};
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){box.classList.remove('mn-wait');return}
+  const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();go()},{threshold:.3});io.observe(box)}
+function mnHair(){const its=MN_HAIR.map(mnFind).filter(Boolean),H=[38,60,30,52,42,34],R=[3,-4,2,-3,2.5,-1.5];
+  $('mnBody').innerHTML=`<div class="mn-c"><div><div class="mn-tags mn-wait" id="mnTags"><div class="mn-track">${its.map(([a,j,it],i)=>{const z=mnSize(it,MN.hlen),on=MN.hsel.includes(it.n);return `<button type="button" class="mn-t mn-sw ${on?'on':''}" data-n="${esc(it.n)}" style="--h:${H[i]}px;--r:${R[i]}deg;--a:12deg" aria-pressed="${on}"><span class="mn-tw" style="--d:${(i*.13).toFixed(2)}s;--s:${(i%2?-1:1)*(10+i%3*3)}deg"><span class="hk"></span><i></i><span class="b"><span class="sh"></span><span class="pp"><span class="ey"></span><span class="en">${MN_EN[it.n]||''}</span><b>${esc(it.n)}</b><span class="rl"></span><em>${money(priceOf(it,z))}</em><small>${it.s?'髮長 '+z+'・':''}${it.m} 分鐘</small><span class="no">No.${pad(i+1)}</span></span><span class="ok">已選</span></span></span></button>`}).join('')}</div></div>
    <span class="mn-lb">髮長（價格跟著變）</span><div class="mn-chips" id="mnLen">${['S','M','L','XL'].map(z=>`<button type="button" class="mn-chip ${z===MN.hlen?'on':''}" data-z="${z}">${z}</button>`).join('')}</div></div>
    <div class="mn-sum" id="mnSum"></div></div>`;
   mnHairSum();
   $('mnTags').onclick=e=>{const t=e.target.closest('.mn-t');if(!t)return;const n=t.dataset.n,i=MN.hsel.indexOf(n);if(i>=0)MN.hsel.splice(i,1);else MN.hsel.push(n);const on=i<0;t.classList.remove('flip');void t.offsetWidth;t.classList.add('flip');setTimeout(()=>{t.classList.toggle('on',on)},250);t.setAttribute('aria-pressed',on);mnSwing(t,on?1:-1);mnHairSum()};
   let mlx=0;$('mnTags').addEventListener('mouseover',e=>{const t=e.target.closest('.mn-t');if(!t||t.contains(e.relatedTarget))return;mnSwing(t,e.clientX<mlx?-1:1)});$('mnTags').addEventListener('mousemove',e=>{mlx=e.clientX},{passive:true});
-  mnIntro('.mn-t');
+  mnHang();
   $('mnLen').onclick=e=>{const b=e.target.closest('[data-z]');if(!b||b.dataset.z===MN.hlen)return;const d=['S','M','L','XL'].indexOf(b.dataset.z)>['S','M','L','XL'].indexOf(MN.hlen)?1:-1;MN.hlen=b.dataset.z;
     $('mnLen').querySelectorAll('[data-z]').forEach(x=>x.classList.toggle('on',x===b));
-    $('mnTags').querySelectorAll('.mn-t').forEach((t,i)=>{const it=mnFind(t.dataset.n)[2];if(!it.s)return;const z=mnSize(it,MN.hlen);const em=t.querySelector('em');em.textContent=money(priceOf(it,z));em.classList.remove('bump');void em.offsetWidth;em.classList.add('bump');t.querySelector('small').textContent=z+'・'+it.m+' 分鐘';setTimeout(()=>mnSwing(t,d),i*60)});mnHairSum()}}
+    $('mnTags').querySelectorAll('.mn-t').forEach((t,i)=>{const it=mnFind(t.dataset.n)[2];if(!it.s)return;const z=mnSize(it,MN.hlen);const em=t.querySelector('em');em.textContent=money(priceOf(it,z));em.classList.remove('bump');void em.offsetWidth;em.classList.add('bump');t.querySelector('small').textContent='髮長 '+z+'・'+it.m+' 分鐘';setTimeout(()=>mnSwing(t,d),i*60)});mnHairSum()}}
 function mnHairSum(){const L=MN.hsel.map(n=>mnFind(n)[2]);const tot=L.reduce((a,it)=>a+priceOf(it,mnSize(it,MN.hlen)),0),min=L.reduce((a,it)=>a+it.m,0);
   $('mnSum').innerHTML=`<h3>我的預約</h3>${L.length?L.map(it=>{const z=mnSize(it,MN.hlen);return `<div class="mn-li"><span>${esc(it.n)}${z?' '+z:''}</span><span>${money(priceOf(it,z))}</span></div>`}).join(''):'<div class="mn-empty">點左邊的吊牌加入服務</div>'}
    <div class="mn-tot"><span>合計${min?`<small style="font-weight:400;color:var(--soft)">・約 ${min} 分鐘</small>`:''}</span><b>${money(tot)}</b></div>
    <button type="button" class="mn-cta" id="mnGo" ${L.length?'':'disabled'}>${L.length?`用「${esc(L[0].n)}」試約看看 →`:'先點一張吊牌'}</button>`;
   $('mnGo').onclick=()=>{const it=L[0];if(it)mnTry(it.n,mnSize(it,MN.hlen))}}
 function mnNail(){const its=MN_NAIL.map(([n,img,en])=>({f:mnFind(n),img,en})).filter(x=>x.f),R=[2,-3,1.5,-2];
-  if(MN.ni<0){$('mnBody').innerHTML=`<div class="mn-rail"></div><div class="mn-hang" id="mnHang">${its.map((x,i)=>{const it=x.f[2];return `<button type="button" class="mn-it mn-sw" data-i="${i}" style="--r:${R[i]}deg;--a:9deg"><i></i><img src="${x.img}" alt="${esc(it.n)}" width="480" height="640" loading="lazy" decoding="async"><b>${esc(it.n)}</b><small>${it.s?money(Math.min(...Object.values(it.s)))+' 起':money(it.p)}</small></button>`}).join('')}</div><p class="mn-hint">點一張照片看款式與價格</p>`;mnIntro('.mn-it');
+  if(MN.ni<0){$('mnBody').innerHTML=`<div class="mn-nv nv${MN_NV}"><div class="mn-rail"></div><div class="mn-hang mn-wait" id="mnHang">${its.map((x,i)=>{const it=x.f[2],pr=it.s?money(Math.min(...Object.values(it.s)))+' 起':money(it.p);return `<button type="button" class="mn-it mn-sw" data-i="${i}" style="--r:${R[i]}deg;--a:9deg;--y:${[0,18,18,0][i]}px"><span class="mn-tw" style="--d:${(i*.15).toFixed(2)}s;--s:${(i%2?-1:1)*(9+i%3*3)}deg"><span class="hk"></span><i></i><span class="fr"><img src="${x.img}" alt="${esc(it.n)}" width="480" height="640" loading="lazy" decoding="async"><span class="pl"><b>${esc(it.n)}</b><small>${pr}</small></span></span><span class="pt">${pr}</span></span></button>`}).join('')}</div></div><p class="mn-hint">點一張照片看款式與價格</p>`;mnHang('mnHang');
     const hang=$('mnHang'),els=[...hang.children];let last=-1,lx=null,raf=0,px=0;
     const hit=()=>{raf=0;const i=els.findIndex(e=>{const r=e.getBoundingClientRect();return px>=r.left&&px<=r.right});if(i>=0&&i!==last){mnSwing(els[i],lx!==null&&px<lx?-1:1);els.forEach((e,j)=>e.classList.toggle('mn-hv',j===i))}last=i;lx=px};
     const mv=x=>{px=x;if(!raf)raf=requestAnimationFrame(hit)};
