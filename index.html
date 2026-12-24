@@ -819,6 +819,40 @@ body{background:var(--paper)}
 @media(max-width:760px){.nv1 .mn-it .fr{padding:5px 5px 6px;box-shadow:inset 0 0 0 2px #fffdf8,inset 0 0 0 3px #e8d6b4,0 20px 30px -20px rgba(60,40,20,.55)}.nv1 .mn-it .pl{padding:2px 6px;margin-top:6px}.nv1 .mn-it .pl b{font-size:12px}.nv1 .mn-it .pl small{font-size:11px}
  .nv2 .mn-it .fr{padding:5px 5px 0}.nv2 .mn-it .pl b{font-size:13px}.nv2 .mn-it .hk{width:11px;height:24px;margin-bottom:-12px}
  .nv3 .mn-it .fr{padding:4px}.nv3 .mn-it .pt{font-size:11px;padding:4px 6px;right:-6px;bottom:24px}.nv3 .mn-it .pl{bottom:-48px}}
+/* ===== 美睫化妝盒 / 美體長條展開 ===== */
+.mn-cps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;perspective:900px;max-width:1000px;margin:0 auto}
+.mn-cp{text-align:center;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:inherit}
+.mn-cpb{position:relative;display:block;width:100%;max-width:220px;aspect-ratio:1;margin:0 auto;transform-style:preserve-3d;transition:transform .3s}
+.mn-cp:hover .mn-cpb{transform:translateY(-5px)}
+.mn-cpb .base{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dfb1,#c9a56a 45%,#94723f);padding:9px;box-shadow:0 24px 34px -20px rgba(60,30,30,.55)}
+.mn-cpb .base img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.mn-cpb .lid{position:absolute;inset:0;border-radius:50%;transform-origin:50% 0;transition:transform .7s cubic-bezier(.3,1.25,.5,1);background:radial-gradient(circle at 35% 30%,#a85c6c,var(--dk) 55%,#4a2430);border:5px solid #c9a56a;display:grid;place-content:center;color:#f3dcc4;backface-visibility:hidden;will-change:transform}
+.mn-cpb .lid::before{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(233,207,152,.5)}
+.mn-cpb .lid i{font:italic 500 14px var(--lat);color:#e8c9a0}.mn-cpb .lid b{font:700 19px var(--serif);letter-spacing:.1em}
+.mn-cp.op .lid{transform:rotateX(-112deg)}
+.mn-cp .mn-tg{display:block;margin-top:14px;font:600 22px var(--lat);color:var(--dk);font-variant-numeric:lining-nums}
+.mn-cpd{margin:26px auto 0;max-width:1000px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 22px;display:flex;flex-wrap:wrap;gap:8px 26px;align-items:center;min-height:90px}
+.mn-cpd .lat{margin:0}.mn-cpd h3{margin:0;font:900 26px var(--serif)}
+.mn-pr{font:600 32px var(--lat);color:var(--dk);font-variant-numeric:lining-nums}
+.mn-acc{display:flex;gap:10px;height:520px;max-width:1100px;margin:0 auto}
+.mn-ac{contain:layout paint;position:relative;flex:1 1 0;min-width:0;border-radius:22px;overflow:hidden;cursor:pointer;transition:flex-grow .55s cubic-bezier(.3,1,.4,1)}
+.mn-ac.on{flex-grow:3}
+.mn-ac img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mn-ac::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,30,24,.05) 40%,rgba(20,30,24,.72));pointer-events:none}
+.mn-ac .no{position:absolute;top:14px;left:16px;z-index:1;color:#fff;font:600 15px var(--lat);letter-spacing:.2em}
+.mn-ac .vt{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);writing-mode:vertical-rl;color:#fff;font:700 18px var(--serif);letter-spacing:.25em;z-index:1;transition:opacity .3s}
+.mn-ac .tx{position:absolute;left:24px;right:24px;bottom:22px;color:#fff;z-index:1;opacity:0;transform:translateY(14px);transition:opacity .35s .15s,transform .35s .15s;pointer-events:none}
+.mn-ac.on .vt{opacity:0}.mn-ac.on .tx{opacity:1;transform:none;pointer-events:auto}
+.mn-ac .tx .lat{color:#e2d2b0;margin:0}.mn-ac .tx h3{margin:0;font:900 30px var(--serif)}.mn-ac .tx .mn-pr{color:#fff}
+.mn-ac .tx .mn-chip{border-color:#fff;color:#fff}.mn-ac .tx .mn-chip.on{background:#fff;color:var(--dk);border-color:#fff}
+.mn-ac .tx .mn-cta{background:#fff;color:var(--dk);margin-top:10px}
+.mn-acc.mn-wait .mn-ac{opacity:0;transform:translateY(40px)}
+.mn-acc.mn-play .mn-ac{animation:mnUp .7s var(--d,0s) cubic-bezier(.3,1.2,.5,1) backwards}
+@keyframes mnUp{from{opacity:0;transform:translateY(40px)}}
+@media (prefers-reduced-motion:reduce){.mn-acc.mn-play .mn-ac{animation:none}.mn-acc.mn-wait .mn-ac{opacity:1;transform:none}}
+@media(max-width:760px){.mn-cps{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+ .mn-acc{flex-direction:column;height:auto}.mn-ac{flex:none;height:76px;transition:height .5s cubic-bezier(.3,1,.4,1)}.mn-ac.on{height:420px}
+ .mn-ac .vt{writing-mode:horizontal-tb;left:22px;transform:none;bottom:24px;letter-spacing:.15em}}
 </style>
 </head>
 <body>
@@ -1093,7 +1127,30 @@ function mnIntro(sel){const box=$('mnBody');if(!('IntersectionObserver' in windo
 function mnTry(n,z){const f=mnFind(n);if(!f)return;B.cat=f[0];B.svc=[f[0],f[1]];B.size=f[2].s?(z||Object.keys(f[2].s)[0]):null;B.sent=null;B.err='';renderPhone();$('try').scrollIntoView({behavior:'smooth'})}
 const MN_HAIR=['造型剪髮','單色染','質感燙','設計挑染','結構護髮','頭皮理療'];
 let MN_NV=+(new URLSearchParams(location.search).get('nv'))||1;const MN_NAIL=[['單色凝膠','img/nail-solid.jpg','Solid Gel'],['造型凝膠','img/nail-art.jpg','Nail Art'],['光療延甲','img/nail-ext.jpg','Extension'],['足部造型','img/nail-foot.jpg','Pedicure']];
-function renderMenu(){const sec=$('menu'),k=B.ind;if(k!=='hair'&&k!=='nail'){sec.hidden=true;return}sec.hidden=false;
+const MN_LASH=[['自然單根','img/lash-natural.jpg','Natural'],['濃密款','img/lash-volume.jpg','Volume'],['角蛋白翹睫','img/lash-lift.jpg','Lash Lift'],['兩週內補睫','img/lash-refill.jpg','Refill']];
+const MN_BODY=[['精油舒壓','img/body-oil.jpg','Aroma Oil'],['熱石按摩','img/body-stone.jpg','Hot Stone'],['肩頸放鬆','img/body-neck.jpg','Neck & Shoulder'],['保濕護理','img/body-facial.jpg','Hydrating Facial'],['背部淨化','img/body-back.jpg','Back Cleanse']];
+const mnFrom=it=>it.s?money(Math.min(...Object.values(it.s)))+' 起':money(it.p);
+function mnLash(){const its=MN_LASH.map(([n,img,en])=>({f:mnFind(n),img,en})).filter(x=>x.f);MN.lo=MN.lo??-1;MN.lz=MN.lz||{};
+  $('mnBody').innerHTML=`<div class="mn-cps" id="mnCps">${its.map((x,i)=>{const it=x.f[2];return `<button type="button" class="mn-cp" data-i="${i}" aria-label="打開${esc(it.n)}"><span class="mn-cpb"><span class="base"><img src="${x.img}" alt="${esc(it.n)}" width="480" height="640" loading="lazy" decoding="async"></span><span class="lid"><i>${x.en}</i><b>${esc(it.n)}</b></span></span><span class="mn-tg">${mnFrom(it)}</span></button>`}).join('')}</div><div class="mn-cpd" id="mnCpd"></div>`;
+  const cps=$('mnCps');
+  const det=()=>{const d=$('mnCpd');if(MN.lo<0){d.innerHTML='<span style="color:var(--soft)">點上面的化妝盒，打開看實際款式與價格</span>';return}const x=its[MN.lo],it=x.f[2],ks=it.s?Object.keys(it.s):[];let z=MN.lz[MN.lo];if(it.s&&!ks.includes(z))z=MN.lz[MN.lo]=ks[0];
+    d.innerHTML=`<div><i class="lat">${x.en}</i><h3>${esc(it.n)}</h3><span style="color:var(--soft)">${it.m} 分鐘</span></div>${ks.length?`<div><span class="mn-lb">款式（價格跟著變）</span><div class="mn-chips">${ks.map(k=>`<button type="button" class="mn-chip ${k===z?'on':''}" data-z="${k}">${k}</button>`).join('')}</div></div>`:''}<div class="mn-pr">${money(it.s?it.s[z]:it.p)}</div><button type="button" class="mn-cta" id="mnGo">試約這個款式 →</button>`;
+    d.querySelectorAll('[data-z]').forEach(b=>b.onclick=()=>{MN.lz[MN.lo]=b.dataset.z;det()});$('mnGo').onclick=()=>mnTry(it.n,z)};
+  const sync=()=>[...cps.children].forEach((c,j)=>c.classList.toggle('op',j===MN.lo));sync();det();
+  cps.onclick=e=>{const c=e.target.closest('.mn-cp');if(!c)return;const i=+c.dataset.i;MN.lo=MN.lo===i?-1:i;sync();det()};
+  if(MN.lo<0&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();[...cps.children].forEach((c,i)=>setTimeout(()=>{if(MN.lo>=0)return;c.classList.add('op');setTimeout(()=>{if(MN.lo!==i)c.classList.remove('op')},520)},200+i*160))},{threshold:.35});io.observe(cps)}}
+function mnBody(){const its=MN_BODY.map(([n,img,en])=>({f:mnFind(n),img,en})).filter(x=>x.f);MN.bi=MN.bi??0;MN.bz=MN.bz||{};
+  $('mnBody').innerHTML=`<div class="mn-acc mn-wait" id="mnAcc">${its.map((x,i)=>{const it=x.f[2],ks=it.s?Object.keys(it.s):[];let z=MN.bz[i];if(it.s&&!ks.includes(z))z=MN.bz[i]=ks[0];return `<div class="mn-ac ${i===MN.bi?'on':''}" data-i="${i}" style="--d:${(i*.1).toFixed(1)}s" role="button" tabindex="0" aria-expanded="${i===MN.bi}"><img src="${x.img}" alt="${esc(it.n)}" width="480" height="640" loading="lazy" decoding="async"><span class="no">No.${pad(i+1)}</span><span class="vt">${esc(it.n)}</span><div class="tx"><i class="lat">${x.en}</i><h3>${esc(it.n)}</h3><div class="mn-pr">${money(it.s?it.s[z]:it.p)}</div><div class="mn-chips">${ks.length?ks.map(k=>`<button type="button" class="mn-chip ${k===z?'on':''}" data-z="${k}">${k}</button>`).join(''):`<span>${it.m} 分鐘</span>`}</div><button type="button" class="mn-cta" data-go="${i}">試約這個療程 →</button></div></div>`}).join('')}</div>`;
+  const acc=$('mnAcc');mnHang('mnAcc');
+  const open=i=>{MN.bi=i;[...acc.children].forEach((c,j)=>{c.classList.toggle('on',j===i);c.setAttribute('aria-expanded',j===i)})};
+  acc.onclick=e=>{const a=e.target.closest('.mn-ac');if(!a)return;const i=+a.dataset.i,it=its[i].f[2];
+    const zb=e.target.closest('[data-z]');if(zb){MN.bz[i]=zb.dataset.z;a.querySelector('.mn-pr').textContent=money(it.s[zb.dataset.z]);a.querySelectorAll('[data-z]').forEach(b=>b.classList.toggle('on',b===zb));return}
+    if(e.target.closest('[data-go]')){mnTry(it.n,MN.bz[i]);return}if(i!==MN.bi)open(i)};
+  acc.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('mn-ac')){e.preventDefault();open(+e.target.dataset.i)}}}
+
+function renderMenu(){const sec=$('menu'),k=B.ind;if(!['hair','nail','lash','body'].includes(k)){sec.hidden=true;return}sec.hidden=false;
+  if(k==='lash'){$('mnLat').textContent='Lash Compact';$('mnEb').textContent='美睫款式';$('mnH').textContent='打開化妝盒看款式';$('mnSub').textContent='點一個化妝盒，蓋子會掀開，裡面是實際款式和價格。';mnLash();return}
+  if(k==='body'){$('mnLat').textContent='Body Treatments';$('mnEb').textContent='美體療程';$('mnH').textContent='一條一條展開的療程';$('mnSub').textContent='點一條照片，它會展開並顯示價格與時長。';mnBody();return}
   if(k==='hair'){$('mnLat').textContent='Hair Menu';$('mnEb').textContent='美髮價目';$('mnH').textContent='點吊牌，組合你的預約';$('mnSub').textContent='選髮長後吊牌會晃一下換成對應價格，右邊即時算出合計。';mnHair()}
   else{$('mnLat').textContent='Nail Collection';$('mnEb').textContent='美甲款式';$('mnH').textContent='掛起來的美甲作品';$('mnSub').textContent='滑過照片會輕輕擺動，點一張看價格與款式。';MN.ni=-1;mnNail()}}
 const MN_EN={'造型剪髮':'Cut','單色染':'Color','質感燙':'Perm','設計挑染':'Highlight','結構護髮':'Treatment','頭皮理療':'Scalp Spa'};
