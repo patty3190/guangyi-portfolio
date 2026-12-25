@@ -853,6 +853,47 @@ body{background:var(--paper)}
 @media(max-width:760px){.mn-cps{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
  .mn-acc{flex-direction:column;height:auto}.mn-ac{flex:none;height:76px;transition:height .5s cubic-bezier(.3,1,.4,1)}.mn-ac.on{height:420px}
  .mn-ac .vt{writing-mode:horizontal-tb;left:22px;transform:none;bottom:24px;letter-spacing:.15em}}
+
+/* ===== 影片風格效果 ===== */
+/* ===== 提案 A：窗光樹影 ===== */
+#menu{position:relative;overflow:hidden;isolation:isolate}
+#menu .mn-fxl,#menu .mn-fxs{display:none}
+body.fxA #menu .mn-fxl{display:block;position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(70% 60% at 12% 8%,rgba(255,226,170,.55),transparent 70%),linear-gradient(115deg,transparent 30%,rgba(255,236,196,.35) 38%,transparent 46%,transparent 52%,rgba(255,236,196,.28) 58%,transparent 66%)}
+body.fxA #menu .mn-fxs{display:block;position:absolute;left:-10%;top:-10%;width:120%;height:120%;z-index:3;pointer-events:none;opacity:.11;animation-play-state:paused;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 400'%3E%3Cdefs%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='6'/%3E%3C/filter%3E%3C/defs%3E%3Cg filter='url(%23b)' fill='%233b2a16'%3E%3Cpath d='M-20 40 C120 60 220 20 330 70' stroke='%233b2a16' stroke-width='6' fill='none'/%3E%3Cellipse cx='60' cy='30' rx='34' ry='12' transform='rotate(-25 60 30)'/%3E%3Cellipse cx='110' cy='70' rx='30' ry='11' transform='rotate(30 110 70)'/%3E%3Cellipse cx='170' cy='28' rx='36' ry='12' transform='rotate(-15 170 28)'/%3E%3Cellipse cx='215' cy='78' rx='28' ry='10' transform='rotate(40 215 78)'/%3E%3Cellipse cx='280' cy='40' rx='34' ry='12' transform='rotate(-35 280 40)'/%3E%3Cellipse cx='320' cy='95' rx='30' ry='11' transform='rotate(20 320 95)'/%3E%3Cpath d='M380 -10 C420 90 470 150 620 190' stroke='%233b2a16' stroke-width='5' fill='none'/%3E%3Cellipse cx='420' cy='60' rx='32' ry='11' transform='rotate(55 420 60)'/%3E%3Cellipse cx='470' cy='110' rx='34' ry='12' transform='rotate(-20 470 110)'/%3E%3Cellipse cx='520' cy='150' rx='30' ry='11' transform='rotate(35 520 150)'/%3E%3Cellipse cx='570' cy='170' rx='32' ry='11' transform='rotate(-30 570 170)'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% auto no-repeat;transform-origin:20% 0;animation:fxSway 9s ease-in-out infinite alternate;will-change:transform}
+@keyframes fxSway{from{transform:rotate(-1.2deg) translateX(-8px)}to{transform:rotate(1.2deg) translateX(10px)}}
+body.fxA #menu .mn-t .pp{background:radial-gradient(120% 80% at 30% 10%,#fffdf6,#f6ead4 55%,#e9d5b0)}
+body.fxA #menu .mn-t.on .pp{background:radial-gradient(120% 80% at 30% 10%,#56674f,#33402f 60%,#263022)}
+@media (prefers-reduced-motion:reduce){body.fxA #menu .mn-fxs{animation:none}}
+body.fxA #menu.fx-vis .mn-fxs{animation-play-state:running}
+/* ===== 提案 B：鏡頭推近（點吊牌鏡頭推過去，便條卡浮出） ===== */
+#mnTags{transition:transform .6s cubic-bezier(.3,1,.4,1),opacity .4s;transform-origin:var(--zx,50%) 30%}
+body.fxB #mnTags.zoom{transform:scale(1.5);opacity:.35;pointer-events:none}
+.fx-note{position:fixed;z-index:60;left:50%;top:50%;width:min(380px,88vw);max-height:86vh;overflow:auto;transform:translate(-50%,-50%) perspective(1000px) rotateY(-95deg) rotate(-2deg);opacity:0;pointer-events:none;transition:transform .75s cubic-bezier(.25,1.3,.45,1),opacity .25s;backface-visibility:hidden;will-change:transform;background:#fbf1d6;padding:26px 24px 22px;box-shadow:0 30px 50px -24px rgba(60,40,20,.55),0 2px 0 rgba(0,0,0,.04);color:#3b2b1c}
+.fx-note::before{content:"";position:absolute;left:50%;top:-12px;width:90px;height:24px;margin-left:-45px;background:rgba(214,190,140,.65);transform:rotate(3deg)}
+.fx-note.on{opacity:1;transform:translate(-50%,-50%) perspective(1000px) rotateY(0) rotate(-1.5deg);pointer-events:auto}
+.fx-note::before{z-index:1}
+.fx-dim{position:fixed;inset:0;z-index:59;background:rgba(40,30,20,.28);opacity:0;pointer-events:none;transition:opacity .35s}.fx-dim.on{opacity:1;pointer-events:auto}
+.fx-note .fx-pm{font:600 22px var(--lat);color:#3a4536;font-variant-numeric:lining-nums}.fx-note .fx-pm small{font:500 13px var(--sans);color:#8a7660;margin-left:6px}
+.fx-note .fx-ft{margin:10px 0 6px;font:italic 500 17px/1.6 var(--lat);color:#6b5236;border-left:2px solid #d4b06a;padding-left:10px}
+.fx-note ol{list-style:none;margin:8px 0 14px;padding:0;counter-reset:s;background:repeating-linear-gradient(transparent 0 33px,rgba(150,110,60,.22) 33px 34px)}
+.fx-note ol li{counter-increment:s;display:flex;gap:10px;align-items:center;min-height:34px;font-size:14px;color:#4a3826}
+.fx-note ol li::before{content:counter(s);flex:0 0 22px;height:22px;border-radius:50%;background:#3a4536;color:#f3e7cf;font:600 13px/22px var(--lat);text-align:center}
+.fx-note .fx-lb{font-size:12px;letter-spacing:.15em;color:#a77c45}
+body.fxB #menu .mn-sum{position:relative;z-index:4}
+.fx-note button.fx-x{display:block;margin:12px auto 0;text-decoration:none;font-size:14px;cursor:pointer;background:transparent;border:1px solid #b89a72;border-radius:99px;padding:6px 18px;color:#5a4128}
+.fx-note .lat{margin:0;color:#a77c45}.fx-note h3{margin:0 0 4px;font:900 28px var(--serif)}
+.fx-note .ln{background:repeating-linear-gradient(transparent 0 27px,rgba(150,110,60,.25) 27px 28px);padding:4px 0 10px;font:italic 500 18px/28px var(--lat);color:#6b5236}
+.fx-note .fx-x{display:inline-block;margin-top:12px;border:0;background:none;color:#7a6650;text-decoration:underline;cursor:pointer;font-size:14px}
+/* ===== 提案 C：捲動進場（隨捲動推進，像鏡頭走進房間） ===== */
+@supports (animation-timeline: view()){
+ body.fxC .shd0{animation:fxUp linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+ body.fxC #menu .mn-c,body.fxC #menu .mn-nv,body.fxC #menu .mn-cps,body.fxC #menu .mn-acc{animation:fxDolly linear both;animation-timeline:view();animation-range:entry 0% cover 35%;transform-origin:50% 0}
+ body.fxC .cover .pf{animation:fxPar linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ body.fxC .dev,body.fxC .calls li{animation:fxUp linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+}
+@keyframes fxUp{from{opacity:0;transform:translateY(40px)}}
+@keyframes fxDolly{from{opacity:0;transform:perspective(1200px) translateY(60px) scale(.88) rotateX(10deg)}}
+@keyframes fxPar{from{transform:translateY(-24px) scale(1.06)}to{transform:translateY(24px) scale(1.06)}}
 </style>
 </head>
 <body>
@@ -1199,6 +1240,27 @@ function mnNail(){const its=MN_NAIL.map(([n,img,en])=>({f:mnFind(n),img,en})).fi
   big.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
   big.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>50)step(dx<0?1:-1);else mnSwing($('mnPic'),1)},{passive:true});
   big.addEventListener('click',e=>{if(!('ontouchstart' in window))mnSwing($('mnPic'),1)})}
+
+
+/* ---------- 影片風格：窗光樹影 / 鏡頭推近小卡 / 捲動進場 ---------- */
+const MN_INFO={'造型剪髮':['依臉型與髮流剪裁，自然好整理',['臉型與生活習慣諮詢','舒適洗髮','精剪造型','吹整與整理教學']],
+ '單色染':['低刺激染劑，顯色均勻、有光澤',['髮色諮詢與試色','頭皮隔離保護','均勻上色停留','洗護吹整']],
+ '質感燙':['捲度自然蓬鬆，好整理不毛躁',['髮質檢測','溫和軟化','上捲定型','修護吹整']],
+ '設計挑染':['局部挑染製造層次與立體感',['設計諮詢','分區漂髮','上色調色','護理吹整']],
+ '結構護髮':['由內修補受損，柔順有彈性',['髮質檢測','結構修補','深層滲透','鎖水封護']],
+ '頭皮理療':['改善出油與屑屑，頭皮清爽舒服',['頭皮檢測','深層清潔','舒緩按摩','養護精華']]};
+(()=>{document.body.classList.add('fxA','fxB','fxC');const menu=$('menu');
+ const add=()=>{if(!menu.querySelector('.mn-fxl'))menu.insertAdjacentHTML('afterbegin','<div class="mn-fxl"></div><div class="mn-fxs"></div>');if(!document.getElementById('fxNote'))document.body.insertAdjacentHTML('beforeend','<div class="fx-dim" id="fxDim"></div><div class="fx-note" id="fxNote" role="dialog" aria-modal="true"></div>')};add();
+ const close=()=>{const n=document.getElementById('fxNote');n.classList.remove('on');document.getElementById('fxDim').classList.remove('on');const tg=$('mnTags');if(tg)tg.classList.remove('zoom')};
+ document.getElementById('fxDim').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ menu.addEventListener('click',e=>{const t=e.target.closest('.mn-t');if(!t||B.ind!=='hair')return;const tg=$('mnTags'),r=t.getBoundingClientRect(),rr=tg.getBoundingClientRect();tg.style.setProperty('--zx',((r.left+r.width/2-rr.left)/rr.width*100)+'%');
+  setTimeout(()=>{tg.classList.add('zoom');const n=document.getElementById('fxNote'),nm=t.dataset.n,inf=MN_INFO[nm]||['',[]],sel=t.classList.contains('on');
+   n.innerHTML=`<i class="lat">${esc(t.querySelector('.en').textContent)}</i><h3>${esc(nm)}</h3><div class="fx-pm">${esc(t.querySelector('em').textContent)}<small>${esc(t.querySelector('small').textContent)}</small></div>${inf[0]?`<div class="fx-ft">${esc(inf[0])}</div>`:''}<div class="fx-lb">服務流程</div><ol>${inf[1].map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="fx-lb" style="margin-bottom:10px">${sel?'已加入你的預約 ✓':'已從預約移除'}</div><button type="button" class="mn-cta" id="fxGo" style="width:100%">試約這個服務 →</button><button type="button" class="fx-x" id="fxX">回上一頁</button>`;
+   document.getElementById('fxDim').classList.add('on');requestAnimationFrame(()=>n.classList.add('on'));
+   document.getElementById('fxX').onclick=close;document.getElementById('fxGo').onclick=()=>{close();const it=mnFind(nm)[2];mnTry(nm,mnSize(it,MN.hlen))}},260)});
+ $('indsw').addEventListener('click',()=>setTimeout(()=>{add();close()},0));
+ if('IntersectionObserver' in window)new IntersectionObserver(es=>menu.classList.toggle('fx-vis',es[0].isIntersecting)).observe(menu);
+})();
 
 /* ---------- booking phone ---------- */
 const B={ind:'hair',cm:null,date:null,des:null,time:null,cat:0,svc:null,size:null,name:'',phone:'',err:'',sent:null};
