@@ -894,6 +894,82 @@ body.fxB #menu .mn-sum{position:relative;z-index:4}
 @keyframes fxUp{from{opacity:0;transform:translateY(40px)}}
 @keyframes fxDolly{from{opacity:0;transform:perspective(1200px) translateY(60px) scale(.88) rotateX(10deg)}}
 @keyframes fxPar{from{transform:translateY(-24px) scale(1.06)}to{transform:translateY(24px) scale(1.06)}}
+
+/* ===== 美甲：拱門＋木質作品室漂浮 ===== */
+#mnHang{transition:transform .6s cubic-bezier(.3,1,.4,1),opacity .4s;transform-origin:var(--zx,50%) 40%}
+#mnHang.nzoom{transform:scale(1.4);opacity:.35;pointer-events:none}
+/* N3 拱門走進去（捲動時拱門放大，像走進美甲室） */
+.nx-arch{display:none}
+body.nailx #menu .nx-arch{display:block;position:absolute;left:50%;top:180px;width:min(520px,70vw);height:min(640px,86vw);margin-left:calc(min(520px,70vw)/-2);border-radius:999px 999px 0 0;box-shadow:0 0 0 200vmax var(--paper);pointer-events:none;z-index:6;transform-origin:50% 60%}
+body.nailx #menu .nx-arch::before{content:"";position:absolute;inset:-14px -14px 0;border-radius:999px 999px 0 0;border:14px solid #e9dfd0;border-bottom:0;box-shadow:inset 0 0 0 2px #d8cbb6}
+@supports (animation-timeline: view()){body.nailx #menu{view-timeline:--mnv block}body.nailx #menu .nx-arch{animation:nxArch linear both;animation-timeline:--mnv;animation-range:cover 30% cover 58%}}
+@keyframes nxArch{from{transform:scale(1)}to{transform:scale(4.2);opacity:0}}
+/* N3 v2：拱門＋未來時空艙，四款漂浮 */
+.nv5{position:relative;max-width:1100px;margin:0 auto;padding:60px 30px 70px;border-radius:300px 300px 28px 28px;overflow:hidden;background:radial-gradient(60% 50% at 50% 30%,#3a2d6b 0%,#1b1638 55%,#0e0c20 100%);box-shadow:0 0 0 2px rgba(170,150,255,.35),0 0 40px rgba(140,110,255,.35),0 40px 60px -30px rgba(20,10,50,.7);isolation:isolate}
+.nv5::before{content:"";position:absolute;left:-30%;right:-30%;bottom:-10%;height:55%;z-index:-1;background:linear-gradient(rgba(160,140,255,.35) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(160,140,255,.35) 1px,transparent 1px) 0 0/60px 100%;transform:perspective(500px) rotateX(62deg);transform-origin:50% 0;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
+.nv5::after{content:"";position:absolute;inset:-20% 0 0;z-index:-1;background:radial-gradient(circle,rgba(255,255,255,.8) 0 1px,transparent 1.5px) 0 0/90px 90px,radial-gradient(circle,rgba(180,200,255,.6) 0 1px,transparent 1.5px) 40px 30px/130px 130px;opacity:.5;animation:nxDust 18s linear infinite;animation-play-state:paused;will-change:transform}
+#menu.fx-vis .nv5::after{animation-play-state:running}
+@keyframes nxDust{to{transform:translateY(90px)}}
+.nv5 .mn-rail,.nv5 .mn-it>.mn-tw>i,.nv5 .mn-it .hk{display:none}
+.nv5 .mn-hang{gap:26px;min-height:0;padding-top:10px}
+.nv5 .mn-it .fr{padding:8px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.04));border:1px solid rgba(200,210,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 20px 40px -20px rgba(0,0,0,.7)}
+.nv5 .mn-it .fr::before{content:"";position:absolute;left:14%;right:14%;top:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,#8ff3ff,#c9a6ff,transparent)}
+.nv5 .mn-it img{border:0;border-radius:14px;box-shadow:none}
+.nv5 .mn-it:hover img,.nv5 .mn-it.mn-hv img{box-shadow:none;filter:brightness(1.08)}
+.nv5 .mn-it .pl{padding:10px 0 0}
+.nv5 .mn-it .pl b{color:#f1ecff;font-size:16px;letter-spacing:.08em}
+.nv5 .mn-it .pl small{display:inline-block;margin-top:4px;color:#0e0c20;background:linear-gradient(90deg,#8ff3ff,#c9a6ff);border-radius:99px;padding:1px 10px;font:700 13px var(--sans)}
+.nv5 .mn-it::after{content:"";display:block;width:70%;height:14px;margin:18px auto 0;border-radius:50%;background:radial-gradient(closest-side,rgba(143,243,255,.55),transparent);animation:nxGlow 4s var(--gd,0s) ease-in-out infinite alternate;animation-play-state:paused}
+#menu.fx-vis .nv5 .mn-it::after{animation-play-state:running}
+@keyframes nxGlow{to{transform:scaleX(.75);opacity:.55}}
+.nv5 .mn-hang.mn-play .mn-tw{animation:nxIn 1.1s var(--d,0s) cubic-bezier(.2,1,.4,1) backwards,nxFloat 4s calc(var(--d,0s) + 1.1s) ease-in-out infinite alternate;animation-play-state:running,paused}
+#menu.fx-vis .nv5 .mn-hang.mn-play .mn-tw{animation-play-state:running,running}
+.nv5 .mn-it:nth-child(2) .mn-tw,.nv5 .mn-it:nth-child(4) .mn-tw{animation-direction:normal,alternate-reverse}
+@keyframes nxIn{from{opacity:0;transform:translateY(40px) scale(.7)}}
+@keyframes nxFloat{from{transform:translateY(-6px)}to{transform:translateY(10px)}}
+.nv5 .mn-it:hover .mn-tw{transform:none}
+.nv5+.mn-hint{color:var(--soft)}
+body.nailx #menu .nx-arch::before{border-color:rgba(190,170,255,.9);box-shadow:0 0 30px rgba(150,120,255,.6),inset 0 0 20px rgba(143,243,255,.5)}
+@media(max-width:760px){.nv5{padding:40px 10px 40px;border-radius:160px 160px 20px 20px}.nv5 .mn-hang{gap:8px}.nv5 .mn-it .fr{padding:4px;border-radius:12px}.nv5 .mn-it img{border-radius:9px}.nv5 .mn-it .pl b{font-size:12px}.nv5 .mn-it .pl small{font-size:11px;padding:0 6px}}
+@media (prefers-reduced-motion:reduce){.nv5::after,.nv5 .mn-it::after,.nv5 .mn-hang.mn-play .mn-tw{animation:none}}
+
+.fx-note.sci{background:linear-gradient(160deg,#2a2152,#141030);color:#ece8ff;border:1px solid rgba(190,170,255,.5);box-shadow:0 0 30px rgba(140,110,255,.45),0 30px 50px -24px rgba(0,0,0,.7);border-radius:18px}
+.fx-note.sci::before{background:linear-gradient(90deg,#8ff3ff,#c9a6ff);height:3px;top:0;width:60%;margin-left:-30%;transform:none;border-radius:3px}
+.fx-note.sci .lat{color:#8ff3ff}.fx-note.sci h3{color:#fff}.fx-note.sci .fx-pm{color:#c9a6ff}.fx-note.sci .fx-pm small{color:#b6aee0}
+.fx-note.sci .fx-ft{color:#d9d2ff;border-color:#8ff3ff}.fx-note.sci .fx-lb{color:#8ff3ff}
+.fx-note.sci ol{background:repeating-linear-gradient(transparent 0 33px,rgba(190,170,255,.2) 33px 34px)}.fx-note.sci ol li{color:#e6e1ff}.fx-note.sci ol li::before{background:linear-gradient(135deg,#8ff3ff,#c9a6ff);color:#141030}
+.fx-note.sci .mn-chip{border-color:rgba(190,170,255,.6);color:#ece8ff}.fx-note.sci .mn-cta{background:linear-gradient(90deg,#8ff3ff,#c9a6ff);color:#141030}.fx-note.sci button.fx-x{color:#d9d2ff;border-color:rgba(190,170,255,.6)}
+/* N3 木質版：拱門木牆＋木地板，木框作品漂浮 */
+.nv5.wood{background:radial-gradient(55% 45% at 50% 25%,rgba(255,226,170,.55),transparent 70%),repeating-linear-gradient(90deg,#b98a5a 0 46px,#a97a4b 46px 48px,#c09264 48px 96px,#a97a4b 96px 98px),#b5865a;box-shadow:0 0 0 14px #7a5532,0 0 0 16px #5e3f22,0 40px 60px -30px rgba(60,40,20,.6)}
+.nv5.wood::before{background:repeating-linear-gradient(90deg,rgba(60,35,15,.35) 0 2px,transparent 2px 90px),linear-gradient(#9a6c40,#7d5532);transform:perspective(500px) rotateX(62deg);-webkit-mask:linear-gradient(transparent,#000 15%);mask:linear-gradient(transparent,#000 15%)}
+.nv5.wood::after{background:radial-gradient(circle,rgba(255,236,190,.9) 0 1px,transparent 1.8px) 0 0/110px 110px,radial-gradient(circle,rgba(255,220,160,.7) 0 1px,transparent 1.6px) 50px 40px/150px 150px;opacity:.55}
+.nv5.wood .mn-it .fr{background:linear-gradient(145deg,#8a5d36,#5e3f22);border:0;border-radius:6px;padding:9px;box-shadow:inset 0 0 0 2px #c9a56a,inset 0 0 0 9px rgba(0,0,0,.08),0 24px 34px -18px rgba(40,20,5,.7)}
+.nv5.wood .mn-it .fr::before{left:50%;right:auto;top:-10px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d8a6,#a77c45 60%,#7a5628)}
+.nv5.wood .mn-it img{border-radius:2px;border:4px solid #fffaf0}
+.nv5.wood .mn-it .pl b{color:#fff6e6;text-shadow:0 1px 3px rgba(60,30,10,.6)}
+.nv5.wood .mn-it .pl small{background:linear-gradient(180deg,#ecd3a0,#b88c52);color:#3b2a16}
+.nv5.wood .mn-it::after{background:radial-gradient(closest-side,rgba(50,25,8,.45),transparent)}
+@media(max-width:760px){.nv5 .mn-it .pl small{white-space:nowrap;font-size:10px;padding:0 5px}}
+.nv5.wood{border-radius:6px}@media(max-width:760px){.nv5.wood{border-radius:4px;margin:0 12px;box-shadow:0 0 0 8px #7a5532,0 0 0 10px #5e3f22,0 30px 40px -24px rgba(60,40,20,.6)}}
+body.nailx #menu .nx-arch.wood::before{border-color:#8a5d36;box-shadow:inset 0 0 0 2px #c9a56a,0 10px 20px -10px rgba(60,40,20,.5);background:none}
+/* N3 木質版：拱門木牆＋木地板，木框作品漂浮 */
+.nv5.wood{background:radial-gradient(55% 45% at 50% 25%,rgba(255,226,170,.55),transparent 70%),repeating-linear-gradient(90deg,#b98a5a 0 46px,#a97a4b 46px 48px,#c09264 48px 96px,#a97a4b 96px 98px),#b5865a;box-shadow:0 0 0 14px #7a5532,0 0 0 16px #5e3f22,0 40px 60px -30px rgba(60,40,20,.6)}
+.nv5.wood::before{background:repeating-linear-gradient(90deg,rgba(60,35,15,.35) 0 2px,transparent 2px 90px),linear-gradient(#9a6c40,#7d5532);transform:perspective(500px) rotateX(62deg);-webkit-mask:linear-gradient(transparent,#000 15%);mask:linear-gradient(transparent,#000 15%)}
+.nv5.wood::after{background:radial-gradient(circle,rgba(255,236,190,.9) 0 1px,transparent 1.8px) 0 0/110px 110px,radial-gradient(circle,rgba(255,220,160,.7) 0 1px,transparent 1.6px) 50px 40px/150px 150px;opacity:.55}
+.nv5.wood .mn-it .fr{background:linear-gradient(145deg,#8a5d36,#5e3f22);border:0;border-radius:6px;padding:9px;box-shadow:inset 0 0 0 2px #c9a56a,inset 0 0 0 9px rgba(0,0,0,.08),0 24px 34px -18px rgba(40,20,5,.7)}
+.nv5.wood .mn-it .fr::before{left:50%;right:auto;top:-10px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f0d8a6,#a77c45 60%,#7a5628)}
+.nv5.wood .mn-it img{border-radius:2px;border:4px solid #fffaf0}
+.nv5.wood .mn-it .pl b{color:#fff6e6;text-shadow:0 1px 3px rgba(60,30,10,.6)}
+.nv5.wood .mn-it .pl small{background:linear-gradient(180deg,#ecd3a0,#b88c52);color:#3b2a16}
+.nv5.wood .mn-it::after{background:radial-gradient(closest-side,rgba(50,25,8,.45),transparent)}
+@media(max-width:760px){.nv5 .mn-it .pl small{white-space:nowrap;font-size:10px;padding:0 5px}}
+.nv5.wood{border-radius:6px}@media(max-width:760px){.nv5.wood{border-radius:4px;margin:0 12px;box-shadow:0 0 0 8px #7a5532,0 0 0 10px #5e3f22,0 30px 40px -24px rgba(60,40,20,.6)}}
+body.nailx #menu .nx-arch.wood::before{border-color:#8a5d36;box-shadow:inset 0 0 0 2px #c9a56a,0 10px 20px -10px rgba(60,40,20,.5);background:none}
+
+.nv5 .mn-hang.mn-wait .mn-tw{opacity:1}
+.nv5 .mn-hang .mn-tw,.nv5 .mn-hang.mn-play .mn-tw{animation:nxFloat 4s var(--fd,0s) ease-in-out infinite alternate;animation-play-state:paused}
+#menu.fx-vis .nv5 .mn-hang .mn-tw,#menu.fx-vis .nv5 .mn-hang.mn-play .mn-tw{animation-play-state:running}
+.nv5 .mn-it:nth-child(2) .mn-tw,.nv5 .mn-it:nth-child(4) .mn-tw{animation-direction:alternate-reverse}
 </style>
 </head>
 <body>
@@ -925,7 +1001,7 @@ body.fxB #menu .mn-sum{position:relative;z-index:4}
   </div>
 </div></section>
 
-<section class="sec" id="menu" hidden><div class="w">
+<section class="sec" id="menu" hidden><div class="nx-arch wood"></div><div class="w">
   <div class="shd0"><i class="lat" id="mnLat">Menu</i><div class="eb" id="mnEb">服務價目</div><h2 class="h2" id="mnH">服務價目</h2><p class="sub" id="mnSub"></p></div>
   <div id="mnBody"></div>
 </div></section>
@@ -1167,7 +1243,7 @@ function mnSwing(el,d){if(!el)return;const a=(d<0?-1:1)*(Math.abs(parseFloat(el.
 function mnIntro(sel){const box=$('mnBody');if(!('IntersectionObserver' in window)){return}const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();box.querySelectorAll(sel).forEach((e,i)=>setTimeout(()=>mnSwing(e,i%2?-1:1),i*110))},{threshold:.35});io.observe(box)}
 function mnTry(n,z){const f=mnFind(n);if(!f)return;B.cat=f[0];B.svc=[f[0],f[1]];B.size=f[2].s?(z||Object.keys(f[2].s)[0]):null;B.sent=null;B.err='';renderPhone();$('try').scrollIntoView({behavior:'smooth'})}
 const MN_HAIR=['造型剪髮','單色染','質感燙','設計挑染','結構護髮','頭皮理療'];
-let MN_NV=+(new URLSearchParams(location.search).get('nv'))||1;const MN_NAIL=[['單色凝膠','img/nail-solid.jpg','Solid Gel'],['造型凝膠','img/nail-art.jpg','Nail Art'],['光療延甲','img/nail-ext.jpg','Extension'],['足部造型','img/nail-foot.jpg','Pedicure']];
+let MN_NV=+(new URLSearchParams(location.search).get('nv'))||5;const MN_NAIL=[['單色凝膠','img/nail-solid.jpg','Solid Gel'],['造型凝膠','img/nail-art.jpg','Nail Art'],['光療延甲','img/nail-ext.jpg','Extension'],['足部造型','img/nail-foot.jpg','Pedicure']];
 const MN_LASH=[['自然單根','img/lash-natural.jpg','Natural'],['濃密款','img/lash-volume.jpg','Volume'],['角蛋白翹睫','img/lash-lift.jpg','Lash Lift'],['兩週內補睫','img/lash-refill.jpg','Refill']];
 const MN_BODY=[['精油舒壓','img/body-oil.jpg','Aroma Oil'],['熱石按摩','img/body-stone.jpg','Hot Stone'],['肩頸放鬆','img/body-neck.jpg','Neck & Shoulder'],['保濕護理','img/body-facial.jpg','Hydrating Facial'],['背部淨化','img/body-back.jpg','Back Cleanse']];
 const mnFrom=it=>it.s?money(Math.min(...Object.values(it.s)))+' 起':money(it.p);
@@ -1189,11 +1265,11 @@ function mnBody(){const its=MN_BODY.map(([n,img,en])=>({f:mnFind(n),img,en})).fi
     if(e.target.closest('[data-go]')){mnTry(it.n,MN.bz[i]);return}if(i!==MN.bi)open(i)};
   acc.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList.contains('mn-ac')){e.preventDefault();open(+e.target.dataset.i)}}}
 
-function renderMenu(){const sec=$('menu'),k=B.ind;if(!['hair','nail','lash','body'].includes(k)){sec.hidden=true;return}sec.hidden=false;
+function renderMenu(){const sec=$('menu'),k=B.ind;document.body.classList.toggle('nailx',k==='nail');if(!['hair','nail','lash','body'].includes(k)){sec.hidden=true;return}sec.hidden=false;
   if(k==='lash'){$('mnLat').textContent='Lash Compact';$('mnEb').textContent='美睫款式';$('mnH').textContent='打開化妝盒看款式';$('mnSub').textContent='點一個化妝盒，蓋子會掀開，裡面是實際款式和價格。';mnLash();return}
   if(k==='body'){$('mnLat').textContent='Body Treatments';$('mnEb').textContent='美體療程';$('mnH').textContent='一條一條展開的療程';$('mnSub').textContent='點一條照片，它會展開並顯示價格與時長。';mnBody();return}
   if(k==='hair'){$('mnLat').textContent='Hair Menu';$('mnEb').textContent='美髮價目';$('mnH').textContent='點吊牌，組合你的預約';$('mnSub').textContent='選髮長後吊牌會晃一下換成對應價格，右邊即時算出合計。';mnHair()}
-  else{$('mnLat').textContent='Nail Collection';$('mnEb').textContent='美甲款式';$('mnH').textContent='掛起來的美甲作品';$('mnSub').textContent='滑過照片會輕輕擺動，點一張看價格與款式。';MN.ni=-1;mnNail()}}
+  else{$('mnLat').textContent='Nail Gallery';$('mnEb').textContent='美甲款式';$('mnH').textContent='走進美甲作品室';$('mnSub').textContent='穿過拱門，四款美甲在木牆前輕輕漂浮；點一款翻出介紹。';MN.ni=-1;mnNail()}}
 const MN_EN={'造型剪髮':'Cut','單色染':'Color','質感燙':'Perm','設計挑染':'Highlight','結構護髮':'Treatment','頭皮理療':'Scalp Spa'};
 function mnHang(id){const box=$(id||'mnTags');if(!box)return;const go=()=>{box.classList.remove('mn-play');void box.offsetWidth;box.classList.remove('mn-wait');box.classList.add('mn-play')};
   if(matchMedia('(prefers-reduced-motion:reduce)').matches||!('IntersectionObserver' in window)){box.classList.remove('mn-wait');return}
@@ -1215,7 +1291,7 @@ function mnHairSum(){const L=MN.hsel.map(n=>mnFind(n)[2]);const tot=L.reduce((a,
    <button type="button" class="mn-cta" id="mnGo" ${L.length?'':'disabled'}>${L.length?`用「${esc(L[0].n)}」試約看看 →`:'先點一張吊牌'}</button>`;
   $('mnGo').onclick=()=>{const it=L[0];if(it)mnTry(it.n,mnSize(it,MN.hlen))}}
 function mnNail(){const its=MN_NAIL.map(([n,img,en])=>({f:mnFind(n),img,en})).filter(x=>x.f),R=[2,-3,1.5,-2];
-  if(MN.ni<0){$('mnBody').innerHTML=`<div class="mn-nv nv${MN_NV}"><div class="mn-rail"></div><div class="mn-hang mn-wait" id="mnHang">${its.map((x,i)=>{const it=x.f[2],pr=it.s?money(Math.min(...Object.values(it.s)))+' 起':money(it.p);return `<button type="button" class="mn-it mn-sw" data-i="${i}" style="--r:${R[i]}deg;--a:9deg;--y:${[0,18,18,0][i]}px"><span class="mn-tw" style="--d:${(i*.15).toFixed(2)}s;--s:${(i%2?-1:1)*(9+i%3*3)}deg"><span class="hk"></span><i></i><span class="fr"><img src="${x.img}" alt="${esc(it.n)}" width="480" height="640" loading="lazy" decoding="async"><span class="pl"><b>${esc(it.n)}</b><small>${pr}</small></span></span><span class="pt">${pr}</span></span></button>`}).join('')}</div></div><p class="mn-hint">點一張照片看款式與價格</p>`;mnHang('mnHang');
+  if(MN.ni<0){$('mnBody').innerHTML=`<div class="mn-nv nv${MN_NV}${MN_NV===5?' wood':''}"><div class="mn-rail"></div><div class="mn-hang mn-wait" id="mnHang">${its.map((x,i)=>{const it=x.f[2],pr=it.s?money(Math.min(...Object.values(it.s)))+' 起':money(it.p);return `<button type="button" class="mn-it mn-sw" data-i="${i}" style="--r:${R[i]}deg;--a:9deg;--y:${[0,18,18,0][i]}px;--gd:${(i*.7).toFixed(1)}s;--fd:${(-i*1.1).toFixed(1)}s"><span class="mn-tw" style="--d:${(i*.15).toFixed(2)}s;--s:${(i%2?-1:1)*(9+i%3*3)}deg"><span class="hk"></span><i></i><span class="fr"><img src="${x.img}" alt="${esc(it.n)}" width="480" height="640" loading="lazy" decoding="async"><span class="pl"><b>${esc(it.n)}</b><small>${pr}</small></span></span><span class="pt">${pr}</span></span></button>`}).join('')}</div></div><p class="mn-hint">點一張照片看款式與價格</p>`;mnHang('mnHang');
     const hang=$('mnHang'),els=[...hang.children];let last=-1,lx=null,raf=0,px=0;
     const hit=()=>{raf=0;const i=els.findIndex(e=>{const r=e.getBoundingClientRect();return px>=r.left&&px<=r.right});if(i>=0&&i!==last){mnSwing(els[i],lx!==null&&px<lx?-1:1);els.forEach((e,j)=>e.classList.toggle('mn-hv',j===i))}last=i;lx=px};
     const mv=x=>{px=x;if(!raf)raf=requestAnimationFrame(hit)};
@@ -1262,6 +1338,15 @@ const MN_INFO={'造型剪髮':['依臉型與髮流剪裁，自然好整理',['�
  if('IntersectionObserver' in window)new IntersectionObserver(es=>menu.classList.toggle('fx-vis',es[0].isIntersecting)).observe(menu);
 })();
 
+const NX_INFO={'單色凝膠':['持久亮澤，約可維持 3–4 週',['甲型修整','甘皮保養','凝膠上色','封層照燈']],'造型凝膠':['可指定款式或帶圖討論',['款式討論','基礎保養','彩繪與飾品','封層照燈']],'光療延甲':['延長修飾甲型，手指更修長',['甲面清潔','延甲塑型','上色設計','修磨封層']],'足部造型':['夏天露趾也精緻',['溫水泡腳','修甲去角質','上色造型','封層保濕']]};
+(()=>{const menu=$('menu');
+ const close=()=>{const n=document.getElementById('fxNote');if(!n)return;n.classList.remove('on');document.getElementById('fxDim').classList.remove('on');const h=$('mnHang');if(h)h.classList.remove('nzoom')};
+ document.addEventListener('click',e=>{if(e.target.id==='fxDim'||e.target.id==='nxX')close()});
+ menu.addEventListener('click',e=>{if(B.ind!=='nail')return;const it=e.target.closest('.mn-it');if(!it)return;e.stopPropagation();const h=$('mnHang'),r=it.getBoundingClientRect(),rr=h.getBoundingClientRect();h.style.setProperty('--zx',((r.left+r.width/2-rr.left)/rr.width*100)+'%');
+  setTimeout(()=>{h.classList.add('nzoom');const n=document.getElementById('fxNote'),nm=MN_NAIL[+it.dataset.i][0],f=mnFind(nm)[2],inf=NX_INFO[nm]||['',[]],pr=f.s?money(Math.min(...Object.values(f.s)))+' 起':money(f.p);
+   n.innerHTML=`<i class="lat">${MN_NAIL[+it.dataset.i][2]}</i><h3>${esc(nm)}</h3><div class="fx-pm">${pr}<small>${f.m} 分鐘</small></div><div class="fx-ft">${esc(inf[0])}</div>${f.s?`<div class="fx-lb">款式</div><div class="mn-chips" style="margin:6px 0 4px">${Object.entries(f.s).map(([k,v])=>`<span class="mn-chip" style="cursor:default">${k} ${money(v)}</span>`).join('')}</div>`:''}<div class="fx-lb" style="margin-top:8px">服務流程</div><ol>${inf[1].map(s=>`<li>${esc(s)}</li>`).join('')}</ol><button type="button" class="mn-cta" id="nxGo" style="width:100%">試約這個款式 →</button><button type="button" class="fx-x" id="nxX">回上一頁</button>`;
+   document.getElementById('fxDim').classList.add('on');requestAnimationFrame(()=>n.classList.add('on'));document.getElementById('nxGo').onclick=()=>{close();mnTry(nm)}},220)},true);
+})();
 /* ---------- booking phone ---------- */
 const B={ind:'hair',cm:null,date:null,des:null,time:null,cat:0,svc:null,size:null,name:'',phone:'',err:'',sent:null};
 const days=Array.from({length:42},(_,i)=>addD(TODAY,i));
